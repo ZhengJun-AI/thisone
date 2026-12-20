@@ -25,6 +25,7 @@
 </head>
 <body data-page="{{MODE}}">
   <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="i-pop" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -58,6 +59,9 @@
       <nav aria-label="Project">
         <button data-dialog="about">How it works</button>
         <a class="study-link" href="{{NAV_HREF}}">{{NAV}}</a>
+        <button class="contact-link" data-dialog="contact" aria-label="Collaborate" aria-haspopup="dialog" title="Collaborate">
+          <svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg><span>Collaborate</span>
+        </button>
         <button class="button dark" data-dialog="install">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Get the skill
         </button>
@@ -76,7 +80,7 @@
       <nav class="projects" id="projects" aria-label="Simulated projects"></nav>
       <section id="demo" aria-label="Project simulation" tabindex="-1"></section>
 
-      <noscript><div class="offline">ThisOne is an open-source agent skill for fewer interruptions. Enable JavaScript to explore a project, or <a href="thisone.zip" download>download the skill</a> directly. <a href="license.txt">MIT License</a></div></noscript>
+      <noscript><div class="offline">ThisOne is an open-source agent skill for fewer interruptions. Enable JavaScript to explore a project, or <a href="thisone.zip" download>download the skill</a> directly. <a href="license.txt">MIT License</a> · <a href="mailto:zxbsmk@gmail.com?subject=%5BThisOne%5D%20Collaboration">Collaborate</a></div></noscript>
     </main>
 
     <footer>
@@ -113,6 +117,17 @@
       <button class="text-btn" data-action="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy prompt</button>
     </div>
     <p class="aside">Other assistants can read <code>SKILL.md</code> and the guides in the same folder.</p>
+  </template>
+
+  <template id="contact">
+    <div class="kicker">Collaborate</div>
+    <h2 id="sheet-title">Work on ThisOne together.</h2>
+    <p>Have API credits, compute, or a real multi-agent workflow to test? A sentence about what you’d like to try is enough.</p>
+    <a class="contact-email" id="email" href="mailto:zxbsmk@gmail.com?subject=%5BThisOne%5D%20Collaboration">zxbsmk@gmail.com</a>
+    <div class="sheet-actions">
+      <a class="button dark" href="mailto:zxbsmk@gmail.com?subject=%5BThisOne%5D%20Collaboration"><svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg>Email Jun Zheng</a>
+      <button class="text-btn" data-action="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy email</button>
+    </div>
   </template>
 
   <template id="license">

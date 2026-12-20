@@ -246,7 +246,8 @@ function showDialog(panel) {
 }
 async function copyText(btn) {
   const c=project();
-  const text=openPanel==="install"?byId("starter").textContent:
+  const text=openPanel==="contact"?byId("email").textContent:
+    openPanel==="install"?byId("starter").textContent:
     openPanel==="brief"?c.prompt:[c.prompt,c.reply,c.change.text][state().step];
   if(!text)return;
   try {
@@ -293,6 +294,9 @@ function choose(key) {
 }
 
 sheet.addEventListener("close",()=>{
+  if(location.hash==="#contact"){
+    try { history.replaceState(null,"","#"+project().id) } catch {}
+  }
   openPanel="";
   document.body.classList.remove("has-sheet");
   if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
@@ -328,3 +332,4 @@ document.addEventListener("keydown",e=>{
   if(["b","2"].includes(e.key.toLowerCase()))choose("B");
 });
 render();
+if(location.hash==="#contact")showDialog("contact");

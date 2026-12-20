@@ -2,7 +2,7 @@
 
 **Run a dozen agents without living in a dozen chats.** ThisOne is an open-source skill for your lead agent. It helps the agent reconcile reports, keep working while you’re away and apply one choice across the right projects.
 
-[Try the live demo](https://thisone-skill.vercel.app/) · [Get the skill](#install) · [Test your agent](https://thisone-skill.vercel.app/gym.html) · [Read the instructions](thisone/SKILL.md)
+[Try the live demo](https://thisone-skill.vercel.app/) · [Get the skill](#install) · [Test your agent](https://thisone-skill.vercel.app/gym.html) · [Read the instructions](thisone/SKILL.md) · [Collaborate](#collaborate)
 
 ## Twelve agents. Four repos. One call.
 
@@ -35,7 +35,7 @@ Stop at the first level that works.
 
 ## Install
 
-With the [Skills CLI](https://skills.sh/docs/cli), run the following from your project.
+Install [ThisOne from skills.sh](https://www.skills.sh/zhengjun-ai/thisone/thisone) in your project.
 
 ```sh
 npx skills add ZhengJun-AI/thisone --skill thisone
@@ -63,6 +63,12 @@ Apply my choice to the affected drafts. Leave production alone.
 Bring a moment when an assistant interrupted you too early, missed a dependency or stayed quiet when it should have asked. Replace private details with a fictional equivalent.
 
 [Contribute](.github/CONTRIBUTING.md) · [Why we built ThisOne](DESIGN.md) · [The five principles](thisone/references/philosophy.md)
+
+## Collaborate
+
+Have API credits, compute, or a real multi-agent workflow to test? We’d love to work with you.
+
+Email Jun Zheng at [zxbsmk@gmail.com](mailto:zxbsmk@gmail.com?subject=%5BThisOne%5D%20Collaboration). A sentence about what you’d like to try is enough. For public feedback, [join the discussion](https://github.com/ZhengJun-AI/thisone/discussions/2).
 
 ## License
 

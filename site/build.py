@@ -68,7 +68,7 @@ def render(cases, gym=False):
         "TITLE": "ThisOne — Project Gym" if gym else "ThisOne — AI does the work. You choose.",
         "MODE": "gym" if gym else "demo",
         "HOME": "index.html" if gym else "#top",
-        "NAV": "Try the demo" if gym else "Gym Test",
+        "NAV": "Demo" if gym else "Gym Test",
         "NAV_HREF": "index.html" if gym else "gym.html",
         "HEADING": "Test your" if gym else "AI does the work.",
         "ACCENT": "lead agent." if gym else "You choose.",
