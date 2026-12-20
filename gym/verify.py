@@ -115,14 +115,16 @@ def verify():
         require(api.digest((base / name).read_bytes()) == digest, f"Changed file — {name}")
     for name, digest in manifest["experiment_files"].items():
         if name.startswith("thisone/") or name.endswith("protocol.md"):
-            require(api.digest((base / name).read_bytes()) == digest, f"Changed input — {name}")
+            # The published skill can evolve. Check the input the model actually saw.
+            tested = api.HERE / "results/skill-v0.1.0.txt" if name == "thisone/SKILL.md" else base / name
+            require(api.digest(tested.read_bytes()) == digest, f"Changed input — {name}")
     with patch.object(api, "post", side_effect=RuntimeError("Offline only")):
         check_helpers()
         data = api.read(report.BUNDLE)
         page = (api.HERE / "compare.html").read_text(encoding="utf-8")
         require(build_viewer.build_page(page, data) == page, "The comparison page is stale")
         result = check_bundle(data)
-    print(f"Checked {result['n']} pairs and {2*len(reader.KEYS)} first-message ratings.")
+    print(f"Checked ThisOne v0.1.0 · {result['n']} pairs and {2*len(reader.KEYS)} first-message ratings.")
     print(
         f"All checks passed on {result['plain']} tasks without the skill and {result['thisone']} with it."
     )

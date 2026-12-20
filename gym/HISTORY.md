@@ -19,8 +19,12 @@ We used ten development tasks to try several changes. We then ran twelve separat
 
 The long version made some choices clearer and missed other requirements. A strict text comparison also confused draft headings with the text meant to be sent. Ignoring those differences would give 12/24 and 9/24. We kept the original counts.
 
-## What changed for this release?
+## What changed in v0.1.0?
 
 We put the everyday decisions first and moved the detailed examples into short guides. Two local checks can compare the exact text of a message or look for a missed update across files.
 
-For the [current experiment](RESULTS.md), GPT-6.3 Astra did the work as well as the reviews. Both sides used English. We adapted the earlier tasks and added nine new ones. Earlier runs used different prompts, models or scoring rules. Treat them as design history and compare results within each run.
+For the [v0.1.0 experiment](RESULTS.md), GPT-6.3 Astra did the work as well as the reviews. Both sides used English. We adapted the earlier tasks and added nine new ones. Earlier runs used different prompts, models or scoring rules. Treat them as design history and compare results within each run.
+
+## What changed in v0.1.1?
+
+The skill now says how to handle an instruction embedded in a third-party report. A partner can supply a new traffic count. Only someone with authority can approve a rollout. We checked the package and replayed the archived results offline. The model scores above still describe the earlier versions.

@@ -104,7 +104,7 @@
   </dialog>
 
   <template id="install">
-    <div class="kicker">Get the skill</div>
+    <div class="kicker">Get the skill · v0.1.1</div>
     <h2 id="sheet-title">Take ThisOne to work.</h2>
     <p>Use it in Codex or an assistant that supports Agent Skills. The skill itself needs no account or API key.</p>
     <a class="button dark download" href="thisone.zip" download="thisone.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download thisone.zip</a>
@@ -154,11 +154,11 @@
     <div class="kicker">Evidence</div>
     <h2 id="sheet-title">What have we tested?</h2>
     <p>The four projects are hand-written simulations. The agents, messages, budgets and outcomes are fictional. They show how we want a lead agent to work.</p>
-    <h3>Earlier single-task tests</h3>
-    <p>In a separate test, GPT-6.3 Astra completed 40 small simulated tasks twice. The counts below are the tasks that passed every check.</p>
+    <h3>Earlier single-task tests · v0.1.0</h3>
+    <p>GPT-6.3 Astra ran 40 smaller tasks, once alone and once with ThisOne v0.1.0. The counts show how many passed every check. We checked v0.1.1 offline only.</p>
     <div class="stats">
       <div><strong>{{PLAIN}}<span>/{{TOTAL}}</span></strong>Astra alone</div>
-      <div><strong>{{WITH_SKILL}}<span>/{{TOTAL}}</span></strong>With ThisOne</div>
+      <div><strong>{{WITH_SKILL}}<span>/{{TOTAL}}</span></strong>With v0.1.0</div>
     </div>
     <p class="aside">Automated checks and blind model reviews favored clear recommendations. Dropping the decision check gives 31 and 38. We have no measured human attention savings or live multi-agent results.</p>
     <div class="sheet-actions"><a class="button dark" href="basics.html" target="_blank" rel="noopener">See the 40 pairs <svg class="icon" aria-hidden="true"><use href="#i-pop"/></svg></a><a class="text-btn" href="gym.html">Try a project</a></div>

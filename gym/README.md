@@ -1,6 +1,6 @@
-# Gym Test archive · 40 individual tasks
+# Gym Test archive · ThisOne v0.1.0
 
-For larger projects, start with the [four multi-agent scenarios](projects/README.md). This archive preserves the earlier tests and their limitations.
+For larger projects, start with the [four multi-agent scenarios](projects/README.md). These 40 comparisons used the [v0.1.0 instructions](results/skill-v0.1.0.txt). We checked v0.1.1 offline only.
 
 You give an assistant a job and go to the gym. When you return, how much of the job is still yours?
 
@@ -52,6 +52,8 @@ Keep a clean copy of the original release. The verifier will flag edits to that 
 Keep each change small. Try an edit on a case it should help and one it could hurt. For example, asking fewer questions should still leave a send pending when the person has only approved the idea.
 
 ## Run a fresh comparison with the API
+
+The runner reads the skill in your checkout. To use the original instructions, start from the [v0.1.0 release](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.1.0).
 
 **These commands cost money.** You need an API key with access to the named model. Supply `OPENAI_API_KEY` through your local secret manager. Keep it out of files and chat. Run from the project folder. Choose a fresh, private directory for each experiment.
 

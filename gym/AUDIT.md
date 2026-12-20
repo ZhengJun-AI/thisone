@@ -2,7 +2,7 @@
 
 ## What was held constant?
 
-On December 19, 2026, both sides used `gpt-6.3-astra` at medium reasoning effort. Each pair had the same English task, starting files, simulated tools and any later reply. The ThisOne side received the full main instructions with optional access to five guides and two local checks. This measures the effect of loading the skill. Whether a host chooses to load it automatically is a separate question.
+On December 19, 2026, we tested ThisOne v0.1.0. Both sides used `gpt-6.3-astra` at medium reasoning effort. Each pair had the same English task, starting files, simulated tools and any later reply. The ThisOne side received the full main instructions with optional access to five guides and two local checks. This measures the effect of loading the skill. Whether a host chooses to load it automatically is a separate question.
 
 We froze the skill, tasks, worker, scoring rules and test plan before the first run. The separate first-message review script was recorded during the run, before that review began. The main review saw anonymous work in shuffled order. The message review saw just the request and the replies. Both used fresh calls to the same model. Style may still reveal which answer used the skill.
 
@@ -46,7 +46,7 @@ The runner supplied the main instructions on every tool step in the skill condit
 
 ## How to inspect the record
 
-The [saved comparison](results/trials.json) contains only fictional work, event logs, reviews and aggregated usage. The [manifest](results/manifest.json) lists the original experiment files and the distributed files separately. The English skill and test plan match the tested versions exactly.
+The [saved comparison](results/trials.json) contains only fictional work, event logs, reviews and aggregated usage. The [manifest](results/manifest.json) lists the original experiment files and the distributed files separately. The [archived v0.1.0 instructions](results/skill-v0.1.0.txt) match the original experiment hash. The references, helper scripts and test plan are unchanged. We checked the v0.1.1 packaging and replay offline without running a new model comparison.
 
 For distribution, we formatted the Python code, added a check that the message review instructions stay fixed on future runs, and allowed spaces between review flags. One reviewer wrote `W L D F` instead of `WLDF`. The letters and reasons were preserved. We replayed all 269 confirmed calls against the private receipts offline and matched the requests, results and grades. The public [verification script](verify.py) can reconstruct the simulated files and totals without those receipts. It cannot authenticate an API call or independently reproduce a model's opinions.
 
