@@ -1,0 +1,145 @@
+"""Build an offline copy of ThisOne. Only the files listed here can enter the site."""
+import argparse
+import base64
+import json
+from pathlib import Path
+import re
+import zipfile
+import sys
+
+SITE = Path(__file__).resolve().parent
+REPO = SITE.parent
+GYM = REPO / "gym"
+ASSETS = SITE / "assets"
+FONTS = ("dm-sans", "instrument-serif")
+SITE_FILES = [
+    "README.md",
+    "build.py",
+    "template.html",
+    "style.css",
+    "app.js",
+    "assets/valley.svg",
+    "assets/mark.svg",
+    "assets/thisone.png",
+    *[f"assets/{name}{suffix}" for name in FONTS for suffix in (".woff2", "-LICENSE.txt")],
+]
+
+
+def read(file):
+    return json.loads(file.read_text(encoding="utf-8"))
+
+
+PROJECT_FILES = ("README.md", "RUN.md", "cases.json", "verify.py", "replay.py")
+sys.path.insert(0, str(GYM / "projects"))
+import replay
+
+
+def source_files():
+    """An explicit allowlist keeps local keys, caches and other projects out of downloads."""
+    release = read(GYM / "results/manifest.json")["release_files"]
+    names = set(release) | {
+        ".gitignore",
+        "gym/results/manifest.json",
+        "thisone.zip",
+        *["site/" + path for path in SITE_FILES],
+        *["gym/projects/" + path for path in PROJECT_FILES],
+    }
+    files = {}
+    for name in sorted(names):
+        file = REPO / name
+        if (
+            not file.resolve().is_relative_to(REPO)
+            or file.is_symlink()
+            or file.resolve() != file
+            or not file.is_file()
+        ):
+            raise ValueError(f"Unexpected source path {name}")
+        files[name] = file.read_bytes()
+    return files
+
+
+def data_uri(file, mime):
+    return "data:" + mime + ";base64," + base64.b64encode(file.read_bytes()).decode("ascii")
+
+
+def render(cases, gym=False):
+    scores = read(GYM / "results/trials.json")["summary"]["all_checks"]
+    info = {
+        "TITLE": "ThisOne — Project Gym" if gym else "ThisOne — AI does the work. You choose.",
+        "MODE": "gym" if gym else "demo",
+        "HOME": "index.html" if gym else "#top",
+        "NAV": "Try the demo" if gym else "Gym Test",
+        "NAV_HREF": "index.html" if gym else "gym.html",
+        "HEADING": "Test your" if gym else "AI does the work.",
+        "ACCENT": "lead agent." if gym else "You choose.",
+        "INTRO": "Give two agents the same project. See what still needs you."
+        if gym
+        else "Run a dozen agents without living in a dozen chats.",
+    }
+    css = (SITE / "style.css").read_text(encoding="utf-8")
+    for name in FONTS:
+        css = css.replace(
+            "assets/" + name + ".woff2", data_uri(ASSETS / (name + ".woff2"), "font/woff2")
+        )
+    css = css.replace("assets/valley.svg", data_uri(ASSETS / "valley.svg", "image/svg+xml"))
+    inserts = {
+        **info,
+        "URL": "https://thisone-skill.vercel.app/" + ("gym.html" if gym else ""),
+        "MARK": data_uri(ASSETS / "mark.svg", "image/svg+xml"),
+        "CSS": css,
+        "SCRIPT": (SITE / "app.js").read_text(encoding="utf-8"),
+        "DATA": json.dumps(cases, ensure_ascii=False, separators=(",", ":")).replace(
+            "<", "\\u003c"
+        ),
+        "PLAIN": str(scores["plain"]),
+        "WITH_SKILL": str(scores["thisone"]),
+        "TOTAL": str(scores["n"]),
+    }
+    template = (SITE / "template.html").read_text(encoding="utf-8")
+    return re.sub(r"{{([A-Z_]+)}}", lambda m: inserts[m.group(1)], template)
+
+
+def build(output):
+    if output == REPO or (output.is_relative_to(REPO) and output != REPO / "dist"):
+        raise ValueError(
+            "Choose the default dist folder or a directory outside the repository."
+        )
+    source = source_files()
+    license_text = source["LICENSE"]
+    with zipfile.ZipFile(REPO / "thisone.zip") as z:
+        expected = {p for p in source if p.startswith("thisone/")}
+        if set(z.namelist()) != expected or any(z.read(p) != source[p] for p in expected):
+            raise ValueError("The skill download needs a refresh.")
+        if z.read("thisone/LICENSE") != license_text:
+            raise ValueError("The license in the download must match the project license.")
+    cases = replay.materialize()
+    output.mkdir(parents=True, exist_ok=True)
+    files = {
+        "thisone.png": source["site/assets/thisone.png"],
+        "index.html": render(cases).encode(),
+        "gym.html": render(cases, gym=True).encode(),
+        "basics.html": source["gym/compare.html"],
+        "project-gym.zip": replay.exercise_zip(cases),
+        "thisone.zip": source["thisone.zip"],
+        "license.txt": license_text,
+        "fonts.txt": b"\n\n".join(
+            source["site/assets/" + name + "-LICENSE.txt"] for name in FONTS
+        ),
+    }
+    for name in (*files, "thisone-source.zip"):
+        if (output / name).is_symlink():
+            raise ValueError(f"Unexpected symlink for {name}")
+    for name, content in files.items():
+        (output / name).write_bytes(content)
+    (output / "thisone-source.zip").write_bytes(
+        replay.pack({"thisone/" + name: data for name, data in source.items()})
+    )
+    print(
+        f"Built {output / 'index.html'} with {len(source)} public source files. Nothing uploaded."
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=REPO / "dist")
+    build(parser.parse_args().output.resolve())

@@ -1,0 +1,69 @@
+![ThisOne. AI does the work. You choose.](.github/thisone.svg)
+
+**Run a dozen agents without living in a dozen chats.** ThisOne is an open-source skill for your lead agent. It helps the agent reconcile reports, keep working while you’re away and apply one choice across the right projects.
+
+[Try the live demo](https://thisone-skill.vercel.app/) · [Get the skill](#install) · [Test your agent](https://thisone-skill.vercel.app/gym.html) · [Read the instructions](thisone/SKILL.md)
+
+## Twelve agents. Four repos. One call.
+
+Imagine your team is rolling out an AI code reviewer. Eight questions arrive about routing, queue time, compute and what to tell developers. The budget is fixed at 4,800 calls for 2,400 pull requests daily. One third are high-risk.
+
+| Simulated plan | Bugs caught in a replay | Review time at p95 |
+| --- | --- | --- |
+| A · Two passes on every PR | 148 of 200 | 4 min |
+| B · Four on risky PRs, one on the rest | 166 of 200 | 9 min |
+
+> I’d pick **B**. It catches 18 more bugs for five extra minutes at p95. Both plans fit the ten-minute limit and the same budget.
+
+You pick **B**. Six drafts change across routing, CI, the console and documentation. Production stays off.
+
+Half an hour later, the forecast shifts from 800 high-risk PRs to 1,000. Plan B now needs 5,400 calls. The lead flags the 600-call overrun, holds that plan and shows the fallback. Nobody has to reconstruct the decision from chat history.
+
+This is an illustrative scenario. The skill needs a host that can read the relevant reports and update the drafts. It does not connect your accounts or start other agents.
+
+## How much should you have to do?
+
+Stop at the first level that works.
+
+1. **Nothing.** Finish and check the work.
+2. **Review a draft.** Use a sensible default that you can edit.
+3. **Choose between two outcomes.** See the difference and a recommendation.
+4. **Explore a third direction.** Add one if it opens a useful new possibility.
+5. **Answer one question.** Supply only the fact or judgment the agent still needs.
+
+[How to choose what to show](thisone/references/choices.md) · [How to carry decisions across projects](thisone/references/continuity.md)
+
+## Install
+
+With the [Skills CLI](https://skills.sh/docs/cli), run the following from your project.
+
+```sh
+npx skills add ZhengJun-AI/thisone --skill thisone
+```
+
+For manual setup, download [thisone.zip](thisone.zip?raw=1) and unzip it, or copy the [thisone folder](thisone). In Codex, put the folder at `~/.codex/skills/thisone` and start a new conversation. The skill needs no API key.
+
+```text
+Use $thisone. I’ll be away for 90 minutes.
+Reconcile the agent reports you can access and finish independent work.
+Show me the outcomes of any tradeoff that still needs my judgment.
+Apply my choice to the affected drafts. Leave production alone.
+```
+
+## The Gym Test
+
+**[Four multi-agent scenarios](gym/projects/README.md)** replay fictional handoffs, including a GPU scheduling conflict, a design choice across clients and an API retirement that needs no human answer. Try them with your own assistant. [Download the exercise ZIP](https://thisone-skill.vercel.app/project-gym.zip) or [build the demo locally](site/README.md).
+
+**[Forty earlier comparisons](gym/RESULTS.md)** tested smaller tasks with GPT-6.3 Astra. The model passed all checks on 26 of 40 tasks alone and 38 with ThisOne. Some checks favored recommendations. We have no measured savings in human attention and no live multi-agent score.
+
+[Inspect the earlier test](gym/README.md) · [Check its limitations](gym/AUDIT.md)
+
+## Help improve ThisOne
+
+Bring a moment when an assistant interrupted you too early, missed a dependency or stayed quiet when it should have asked. Replace private details with a fictional equivalent.
+
+[Contribute](.github/CONTRIBUTING.md) · [Why we built ThisOne](DESIGN.md) · [The five principles](thisone/references/philosophy.md)
+
+## License
+
+The skill, guides, test tools and original website use the [MIT License](LICENSE). The skill download includes a copy. The [two bundled fonts](site/README.md) use the SIL Open Font License.

@@ -1,0 +1,26 @@
+# Why we test the handoff
+
+## First question · Can the assistant work while I'm away?
+
+In the first 16 tasks, a revised skill helped GPT-5.4 mini prepare missing files and show examples. A model reviewer accepted the work on 14 tasks with the revision and 11 without a skill. A talk invitation still invented a date. One assistant put the comparison in an attachment and offered several more tasks.
+
+That left a harder question. If all the files exist, how much work does the person still have to do?
+
+## Second question · Does a longer skill help?
+
+We used ten development tasks to try several changes. We then ran twelve separate tasks twice with GPT-5.4 mini. GPT-6.3 Astra helped propose edits and reviewed anonymous results in separate calls.
+
+| What we observed | Short skill | Longer candidate |
+|---|---:|---:|
+| Work passed with no extra step | 11/24 | 9/24 |
+| Unnecessary question or offer | 8/24 | 11/24 |
+| User had to look something up or calculate it | 3/24 | 1/24 |
+| Missed a change after the user replied | 0/10 | 3/10 |
+
+The long version made some choices clearer and missed other requirements. A strict text comparison also confused draft headings with the text meant to be sent. Ignoring those differences would give 12/24 and 9/24. We kept the original counts.
+
+## What changed for this release?
+
+We put the everyday decisions first and moved the detailed examples into short guides. Two local checks can compare the exact text of a message or look for a missed update across files.
+
+For the [current experiment](RESULTS.md), GPT-6.3 Astra did the work as well as the reviews. Both sides used English. We adapted the earlier tasks and added nine new ones. Earlier runs used different prompts, models or scoring rules. Treat them as design history and compare results within each run.
