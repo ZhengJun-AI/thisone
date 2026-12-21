@@ -3,6 +3,23 @@ import json
 import sys
 
 
+MODES = ("exact", "line", "first_line", "contains", "absent")
+
+
+def matches(actual, text, mode):
+    if mode == "exact":
+        return actual == text
+    if mode == "line":
+        return text in actual.splitlines()
+    if mode == "first_line":
+        return actual.splitlines()[0] == text
+    if mode == "contains":
+        return text in actual
+    if mode == "absent":
+        return text not in actual
+    raise ValueError("pattern")
+
+
 def unique_fields(pairs):
     if len(pairs) != len(dict(pairs)):
         raise ValueError('duplicate field')
@@ -20,7 +37,7 @@ def verify(data):
         if not isinstance(rule, dict) or set(rule) != {'text', 'targets', 'match'}:
             raise ValueError('rule')
         text, names, mode = rule['text'], rule['targets'], rule['match']
-        if not isinstance(text, str) or not text.strip() or mode not in ('line', 'first_line', 'contains', 'absent'):
+        if mode not in MODES or not isinstance(text, str) or (mode != "exact" and not text.strip()):
             raise ValueError('pattern')
         if not isinstance(names, list) or not names or not all(isinstance(k,str) and k.strip() for k in names):
             raise ValueError('targets')
@@ -28,15 +45,11 @@ def verify(data):
             raise ValueError('duplicate target')
         for i, name in enumerate(names, 1):
             actual = observed.get(name)
-            if not isinstance(actual, str) or not actual.strip():
+            if not isinstance(actual, str) or (mode != "exact" and not actual.strip()):
                 reason = 'missing'
+            elif matches(actual, text, mode):
+                continue
             else:
-                ok = {'line': text in actual.splitlines(),
-                      'first_line': actual.splitlines()[0] == text,
-                      'contains': text in actual,
-                      'absent': text not in actual}[mode]
-                if ok:
-                    continue
                 reason = 'mismatch'
             # Only report positions. Do not echo filenames, approvals or payloads.
             errors.append({'rule': n, 'target': i, 'reason': reason})

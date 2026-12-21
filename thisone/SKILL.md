@@ -63,7 +63,7 @@ If the listener asks to see the previous sentence in text while the audio resume
 Read [Continuity and boundaries](references/continuity.md). Decide separately whether to ask and whether to stop. Bring forward a choice that affects many deliverables or will expire soon. Defer a safe decision when a better sample or new evidence is on the way.
 
 - Leave only the missing field blank in the working copy. Complete everything else, including independent files. Omit unnecessary unknowns. Dates, identities, quantities, and commitments need evidence.
-- Identify affected outputs from the original request **before** editing. When they return, check which version their short reply refers to. Apply the chosen words or feature to every relevant output, then read each one back. For literal text, the guide includes an optional [coverage check](scripts/check_coverage.py).
+- Identify affected outputs from the original request **before** editing. When the user returns, check which version their short reply refers to. Apply the choice to each affected output and read it back. For text that must stay unchanged, compare the full contents before and after. The optional [coverage check](scripts/check_coverage.py) supports `exact` for this.
 - When access permits, reconcile facts and contradictions across conversations, projects, and artifacts yourself. Keep shared requirements separate from exceptions. A local preference stays local unless the user extends it. Be honest about unavailable tools, background execution, and what can actually resume.
 
 ### An action needs approval or affects other people

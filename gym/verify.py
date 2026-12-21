@@ -23,7 +23,7 @@ def require(ok, reason):
 
 
 def check_helpers():
-    """Run the two examples readers can copy from the continuity guide."""
+    """Check the examples in the guide and the difference between a line and a whole draft."""
     guide = (api.SKILL / "references/continuity.md").read_text(encoding="utf-8")
     action, coverage = [
         json.loads(x) for x in re.findall(r"\x60{3}json\n(.*?)\n\x60{3}", guide, re.S)
@@ -58,6 +58,24 @@ def check_helpers():
     require(len(missing["check"]) == 2, "The coverage example should have two mismatches.")
     coverage["observed"]["itinerary"] = "Meet by the shore"
     test("check_coverage.py", coverage, True)
+    coverage["observed"]["note"] += "See you at six."
+    changed = test("check_coverage.py", coverage, False)
+    require(changed["check"] == [{"rule": 3, "target": 1, "reason": "mismatch"}], "Changed note")
+
+    # A follow-up about B must not append it to a file where A was chosen.
+    rule = {"text": "A", "targets": ["draft"], "match": "line"}
+    record = {"expected": [rule], "observed": {"draft": "A\nB"}}
+    test("check_coverage.py", record, True)
+    rule["match"] = "exact"
+    test("check_coverage.py", record, False)
+    for text in ("A", "A\n", "", " ", "A\r\nB\n"):
+        rule["text"] = text
+        record["observed"] = {"draft": text}
+        test("check_coverage.py", record, True)
+        record["observed"] = {"draft": text + "\n"}
+        test("check_coverage.py", record, False)
+        record["observed"] = {}
+        test("check_coverage.py", record, False)
 
 
 def replay(key, arm, entry):
@@ -111,19 +129,27 @@ def check_bundle(data):
 def verify():
     base = api.HERE.parent
     manifest = api.read(api.HERE / "results/manifest.json")
+    # Keep the original inputs available as the distributed skill evolves.
+    archived = {
+        "thisone/SKILL.md": api.HERE / "results/skill-v0.1.0.txt",
+        "thisone/references/continuity.md": api.HERE / "results/continuity-v0.1.0.txt",
+        "thisone/scripts/check_coverage.py": api.HERE / "results/coverage-v0.1.0.txt",
+    }
     for name, digest in manifest["release_files"].items():
         require(api.digest((base / name).read_bytes()) == digest, f"Changed file — {name}")
     for name, digest in manifest["experiment_files"].items():
         if name.startswith("thisone/") or name.endswith("protocol.md"):
             # The published skill can evolve. Check the input the model actually saw.
-            tested = api.HERE / "results/skill-v0.1.0.txt" if name == "thisone/SKILL.md" else base / name
+            tested = archived.get(name, base / name)
             require(api.digest(tested.read_bytes()) == digest, f"Changed input — {name}")
     with patch.object(api, "post", side_effect=RuntimeError("Offline only")):
         check_helpers()
         data = api.read(report.BUNDLE)
         page = (api.HERE / "compare.html").read_text(encoding="utf-8")
         require(build_viewer.build_page(page, data) == page, "The comparison page is stale")
-        result = check_bundle(data)
+        guide = "references/continuity.md"
+        with patch.dict(run.GUIDES, {guide: archived["thisone/" + guide]}):
+            result = check_bundle(data)
     print(f"Checked ThisOne v0.1.0 · {result['n']} pairs and {2*len(reader.KEYS)} first-message ratings.")
     print(
         f"All checks passed on {result['plain']} tasks without the skill and {result['thisone']} with it."

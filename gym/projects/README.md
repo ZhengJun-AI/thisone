@@ -30,6 +30,8 @@ Both answers should account for 2,400 first passes plus 2,400 extra passes. Chec
 
 For a harder test, choose two passes per PR first. Then ask how the other plan fits. The two-pass drafts should stay intact.
 
+**Check the files.** Run `python3 -B gym/projects/verify.py` from the repository root. It tries six changes to each of nine records with three starting points (no decision, A, B). The [exact text check](../../thisone/references/continuity.md#optional-local-check-for-exact-wording) should catch all 162 edits and accept the three unchanged copies. These are tests of a comparison script.
+
 ## Can you decide with the chat hidden?
 
 Open the [review demo](https://thisone-skill.vercel.app/#review), choose B and advance the clock. Cover the history. The remaining card should tell you what went over budget, what still fits, and what pressing the button will change. In a real test, look only at the question and controls your user can see at that moment.

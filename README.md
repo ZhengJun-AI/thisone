@@ -35,13 +35,27 @@ Stop at the first level that works.
 
 ## Install
 
-[v0.2.3](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.3) keeps “Why B?” separate from “Use B.” [Ask how B fits the budget](https://thisone-skill.vercel.app/#review) and keep both options open.
+[v0.2.4](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.4) adds an [exact text check](thisone/references/continuity.md#optional-local-check-for-exact-wording). If you picked A and then asked about B, did your draft stay on A?
 
-Install [ThisOne from skills.sh](https://www.skills.sh/zhengjun-ai/thisone/thisone) in your project.
+Choose one installer. For the [skills CLI](https://www.skills.sh/zhengjun-ai/thisone/thisone), run this in your project.
 
 ```sh
 npx skills add ZhengJun-AI/thisone --skill thisone
 ```
+
+<details>
+<summary>Using GitHub Copilot? Install with GitHub CLI.</summary>
+
+Run these in a Git repository with a version of `gh` that supports `gh skill`. Review the preview before installing.
+
+```sh
+gh skill preview ZhengJun-AI/thisone thisone@v0.2.4
+gh skill install ZhengJun-AI/thisone thisone --pin v0.2.4 --agent github-copilot --scope project
+```
+
+The pin keeps this project on v0.2.4. We checked project installation with GitHub CLI 2.108.0. We have no Copilot model results.
+
+</details>
 
 For manual setup, download [thisone.zip](thisone.zip?raw=1) and unzip it, or copy the [thisone folder](thisone). In Codex, put the folder at `~/.codex/skills/thisone` and start a new conversation. The skill needs no API key.
 

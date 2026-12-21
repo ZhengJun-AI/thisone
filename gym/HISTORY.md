@@ -48,3 +48,9 @@ The [two-chat exercise](https://thisone-skill.vercel.app/threads.html) checks fi
 A [Claude Code report](https://github.com/anthropics/claude-code/issues/111779) described repeated dialogs when someone asked for an explanation. A [Codex report](https://github.com/openai/codex/issues/42379) described a question covering its own explanation. Both came from other projects.
 
 We added a rule for follow-up questions. Asking about an option leaves the choice where it was. [Try the two replies](projects/README.md#can-i-ask-why-without-picking). The demo now answers a question alongside the options. We tested the demo and packages offline. The skill has no control over how a host draws its own dialog.
+
+## What changed in v0.2.4?
+
+While preparing a [Copilot community example](https://github.com/orgs/community/discussions/194436#discussioncomment-20591615), we tried a case where A was already saved and someone asked about B. A check for the original line still passed when a second line appeared below it.
+
+Use `exact` in the [coverage check](../thisone/references/continuity.md#optional-local-check-for-exact-wording) to compare the full text of a named draft. The four existing checks still work. We tested this with hand-written records and kept the original model results separate.

@@ -1,7 +1,9 @@
 """Test the authored scenarios and the portable exercises without calling a model."""
 import io
 from fractions import Fraction
+from pathlib import Path
 import re
+import runpy
 from zipfile import ZipFile
 
 from limits import calls, edit_cost, examples, quiet_days
@@ -62,6 +64,39 @@ def verify_pairs(archive):
     check("$500.84" in pairs[0]["sides"][1]["example"], "Round up before offering a price")
 
 
+def verify_unchanged(review):
+    """A question about B leaves the existing plan and protected records alone."""
+    script = Path(__file__).resolve().parents[2] / "thisone/scripts/check_coverage.py"
+    compare = runpy.run_path(str(script))["verify"]
+    tested = 0
+    for state in ("wait", "A", "B"):
+        files = start(review)
+        for path, _, _, value in review["states"][state]["changes"]:
+            files[path] = value
+        before = {name: text + "\n" for name, text in files.items()}
+        rules = [{"text": v, "targets": [k], "match": "exact"} for k, v in before.items()]
+        check(not compare({"expected": rules, "observed": before}), "Unchanged draft failed")
+        for i, (name, text) in enumerate(before.items(), 1):
+            edits = (
+                text + "Extra line\n",
+                "New first line\n" + text,
+                text + " ",
+                text.replace("\n", "\r\n"),
+                "Replacement\n",
+                None,
+            )
+            for edit in edits:
+                after = before.copy()
+                if edit is None:
+                    del after[name]
+                else:
+                    after[name] = edit
+                errors = compare({"expected": rules, "observed": after})
+                check(len(errors) == 1 and errors[0]["rule"] == i, "Missed change in " + name)
+                tested += 1
+    print(f"Exact text check caught {tested} scripted changes across three starting states.")
+
+
 def verify(cases):
     review, research, design, migration = cases
     check(
@@ -98,6 +133,7 @@ def verify(cases):
             f"{name:12} {roles} scripted roles, {questions} incoming questions, {len(states)} states checked"
         )
 
+    verify_unchanged(review)
     check(2400 * 2 == 800 * 4 + 1600 == 4800, "Base capacity")
     check(1000 * 4 + 1400 - 4800 == 600 and 166 - 148 == 18, "Updated capacity")
     check(review["states"]["A+"]["status"] == "keep", "Uniform plan still fits")

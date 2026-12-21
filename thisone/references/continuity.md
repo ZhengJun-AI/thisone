@@ -78,21 +78,31 @@ If one target failed, retry only that part when it is safe to do so. A missing w
 
 Run `python3 scripts/check_coverage.py` from the skill folder. Pass JSON on standard input. Build `expected` from the decision made before editing. Build `observed` by reading the actual results.
 
-This example should fail. The itinerary still has the old placeholder.
+This example should fail. The itinerary still has the old placeholder. The welcome note should stay exactly as it was.
 
 ```json
 {
   "expected": [
     {"text": "Meet by the shore", "targets": ["sign", "itinerary"], "match": "first_line"},
-    {"text": "TBD", "targets": ["sign", "itinerary"], "match": "absent"}
+    {"text": "TBD", "targets": ["sign", "itinerary"], "match": "absent"},
+    {"text": "Welcome!\n", "targets": ["note"], "match": "exact"}
   ],
   "observed": {
     "sign": "Meet by the shore",
-    "itinerary": "TBD"
+    "itinerary": "TBD",
+    "note": "Welcome!\n"
   }
 }
 ```
 
-Both rules fail on the second target. The script numbers rules and targets from 1. It supports `first_line`, `line`, `contains`, and `absent`. Exit code 0 means every rule passed.
+The first two rules fail on the itinerary. The note passes. The script numbers rules and targets from 1. Exit code 0 means every rule passed.
+
+Use `first_line` for a headline, `line` for a complete line anywhere, and `contains` or `absent` for a phrase.
+
+**When a draft must stay unchanged, use `exact`.** Save its full text before the edit and read it again afterward. If a file starts with `A` and someone appends `B`, checking for the line `A` still passes. An exact check catches the extra line.
+
+`exact` compares the two strings you supply, including spaces and line endings. An empty string can match another empty string. A missing target always fails. The script checks only the named targets and never opens your files.
+
+Keep the comparison local. The script accepts up to 1 MiB of JSON. For larger files or a byte-for-byte check, compare the original and saved files directly.
 
 If scripts are unavailable, compare the results directly. For visual work or a change that allows paraphrasing, inspect the actual effect. A string match cannot tell you whether the meaning survived.
