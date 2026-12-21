@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "thisone",
+  "version": "0.4.0",
+  "description": "Reconcile parallel agent handoffs. Compare the files a person reviewed, the inputs CI checked and the current drafts before asking for a decision.",
+  "author": {
+    "name": "ZhengJun-AI and ThisOne contributors",
+    "url": "https://github.com/ZhengJun-AI"
+  },
+  "homepage": "https://thisone-skill.vercel.app/",
+  "repository": "https://github.com/ZhengJun-AI/thisone",
+  "license": "MIT",
+  "keywords": ["multi-agent", "handoff", "code-review", "testing"]
+}

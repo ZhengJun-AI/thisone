@@ -20,9 +20,9 @@
     ".github/thisone.svg": "c698177b181ca1bd84105f24934f9e55e15bc32d3275856e51343c653b058f12",
     "DESIGN.md": "c19af1a5170daecd958554523e9e68960da9eb8fa5f6f85e6408dbf74f511671",
     "LICENSE": "777dadefa4d3d91a5b227dde391f66ff2577493e5be0b9e7cb24065f945e04a1",
-    "README.md": "5b40484df99ac4c2beb78a43cc14a9aa1485d8c5f940b8b4e6524c06aa00e713",
+    "README.md": "094137d0ef989bcf0ce98e86cefd8eae0ada8ff43799d94398a30b89a8b48e61",
     "gym/AUDIT.md": "c6ec8ddc9859ebdd588d7bb86e7078cb05d6d780ba14eed9ef03acc12833bc96",
-    "gym/HISTORY.md": "42e2eca6d86da653433afe23268b4503e75eba234ef57734be3b5be91af715a5",
+    "gym/HISTORY.md": "eaa5f998450fd3913256a8560fe6ebb317e521fd0434be0a97e224c87608d3ca",
     "gym/README.md": "d348fa82ce6e292b3f7a5addeeeecbea80c4ba282606aa1ad7d2ec13583846e5",
     "gym/RESULTS.md": "a81cf1427ec176263a71ba6aecf0d234ab6af7d0fdf437f256ad23ebecf15368",
     "gym/build_viewer.py": "6786c52ea402da154a0546fed9df846ddac940862b0e0c86a0cb91226292ee6f",
@@ -40,14 +40,15 @@
     "gym/transport.py": "a43534ca072efcf2e2c4c24b8d5d4ad5d194e62ddcb4b6eca61200a33be9a52e",
     "gym/verify.py": "0f1ed16f9b26138536e2beca280cfa478a8f119f0a8733c07cc48cb31b9c8b23",
     "thisone/LICENSE": "777dadefa4d3d91a5b227dde391f66ff2577493e5be0b9e7cb24065f945e04a1",
-    "thisone/SKILL.md": "3b1711c08cc4032aea8fb049dee743b878ee876aee3bf2ab398db5633461e755",
+    "thisone/SKILL.md": "a4116fb6585ec55dc38684d7947b37ce76237799e03ef432f688d71f53cf9805",
     "thisone/agents/openai.yaml": "9346f5f1c8798e728af437c38bd4a88ae89dcf8e44e63ef86858d503ce64cb8c",
     "thisone/references/choices.md": "68bb16f042411e15b0077c9ff19906e05f5d4c54381ddb94038f4f39c5085b09",
-    "thisone/references/continuity.md": "df5af8d1deeb6d3db317e3560e85bca8c7eb3b8e6c653f9f136c45c48183915f",
+    "thisone/references/continuity.md": "0f31c008b9c0c09e77ea943905514994b53942388e3d64009bb6ad95b97db8c1",
     "thisone/references/cookbook.md": "7d2cad0ab7d511a6149a5b2c20e75104499235e7ae29a9050e7256258acb6d33",
     "thisone/references/philosophy.md": "97eac546cf7fca25520bd5025e239b08c62d71591f0ecae5b20eb9cd811ffbb5",
     "thisone/references/review.md": "02ee92f197dfb97c80482e7e66569970a8ee8f25fe1847ddb486501ad06e2dc0",
     "thisone/scripts/check_action.py": "c252b25dfd939064443e9357cfa5461a1596779718e79fbc5acf1768ba88cf14",
-    "thisone/scripts/check_coverage.py": "26bc8091361d573c34fd56d2c3ed67ed2ac301ea44068768878b94fbd25a3f3f"
+    "thisone/scripts/check_coverage.py": "26bc8091361d573c34fd56d2c3ed67ed2ac301ea44068768878b94fbd25a3f3f",
+    "thisone/scripts/check_return.py": "e6c2a842a03119dcdd27f8e0e9a1daf7496a092413ef548e0010324af420ed4c"
   }
 }

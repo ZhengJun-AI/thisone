@@ -15,6 +15,8 @@ FONTS = ("dm-sans", "instrument-serif")
 SITE_FILES = [
     "README.md",
     "build.py",
+    "copilot.json",
+    "copilot.md",
     "template.html",
     "style.css",
     "app.js",
@@ -34,7 +36,10 @@ def read(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
-PROJECT_FILES = ("README.md", "RUN.md", "cases.json", "verify.py", "replay.py", "limits.py", "threads.py")
+PROJECT_FILES = (
+    "README.md", "RUN.md", "cases.json", "verify.py", "replay.py",
+    "limits.py", "threads.py", "return_test.py",
+)
 sys.path.insert(0, str(GYM / "projects"))
 import replay
 import limits
@@ -46,6 +51,7 @@ def source_files():
     release = read(GYM / "results/manifest.json")["release_files"]
     names = set(release) | {
         ".gitignore",
+        ".github/plugin/marketplace.json",
         "gym/results/manifest.json",
         "thisone.zip",
         *["site/" + path for path in SITE_FILES],
@@ -134,6 +140,29 @@ def render(cases, mode="demo"):
     return re.sub(r"{{([A-Z_]+)}}", lambda m: inserts[m.group(1)], template)
 
 
+def copilot_zip(source):
+    """Wrap the same skill files in the directory layout used by Copilot CLI."""
+    package = {
+        "plugin.json": source["site/copilot.json"],
+        "README.md": source["site/copilot.md"],
+        "LICENSE": source["LICENSE"],
+    }
+    plugin = json.loads(package["plugin.json"])
+    version = plugin["version"]
+    [entry] = json.loads(source[".github/plugin/marketplace.json"])["plugins"]
+    locator = entry.pop("source")
+    if (entry != {k: v for k, v in plugin.items() if k != "$schema"}
+            or locator.get("repo") != "ZhengJun-AI/thisone"
+            or locator.get("source") != "github"
+            or locator.get("ref") != f"copilot-v{version}"
+            or not re.fullmatch("[a-f0-9]{40}", locator.get("sha", ""))):
+        raise ValueError("Check the marketplace metadata and pinned plugin version.")
+    if f"Get the skill · v{version}" not in source["site/template.html"].decode():
+        raise ValueError("The plugin and website versions differ.")
+    package.update({"skills/" + name: data for name, data in source.items() if name.startswith("thisone/")})
+    return replay.pack({"thisone-copilot/" + name: data for name, data in package.items()})
+
+
 def build(output):
     if output == REPO or (output.is_relative_to(REPO) and output != REPO / "dist"):
         raise ValueError(
@@ -158,6 +187,7 @@ def build(output):
         "basics.html": source["gym/compare.html"],
         "project-gym.zip": replay.exercise_zip(cases),
         "thisone.zip": source["thisone.zip"],
+        "thisone-copilot.zip": copilot_zip(source),
         "license.txt": license_text,
         "fonts.txt": b"\n\n".join(
             source["site/assets/" + name + "-LICENSE.txt"] for name in FONTS

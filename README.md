@@ -42,7 +42,7 @@ Stop at the first level that works.
 
 ## Install
 
-[v0.3.0](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.3.0) shows who gains and who loses when a plan changes. [See what prompted the change](https://github.com/openai/codex/discussions/69649#discussioncomment-20592392).
+[v0.4.0](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.4.0) helps an agent tell you what changed while you were away. It can also [check which version was tested](thisone/references/continuity.md#which-version-passed).
 
 Choose one installer. For the [skills CLI](https://www.skills.sh/zhengjun-ai/thisone/thisone), run this in your project.
 
@@ -56,11 +56,13 @@ npx skills add ZhengJun-AI/thisone --skill thisone
 Run these in a Git repository with a version of `gh` that supports `gh skill`. Review the preview before installing.
 
 ```sh
-gh skill preview ZhengJun-AI/thisone thisone@v0.3.0
-gh skill install ZhengJun-AI/thisone thisone --pin v0.3.0 --agent github-copilot --scope project
+gh skill preview ZhengJun-AI/thisone thisone@v0.4.0
+gh skill install ZhengJun-AI/thisone thisone --pin v0.4.0 --agent github-copilot --scope project
 ```
 
-The pin keeps this project on v0.3.0. We checked project installation with GitHub CLI 2.108.0. We have no Copilot model results.
+The pin keeps this project on v0.4.0. We checked project installation with GitHub CLI 2.108.0. We have no Copilot model results.
+
+Prefer a Copilot CLI plugin? [Install it from this project's marketplace](site/copilot.md#install-from-the-project). It contains the same skill. Install just one copy.
 
 </details>
 
@@ -74,6 +76,8 @@ Apply my choice to the affected drafts. Leave production alone.
 ```
 
 ## The Gym Test
+
+**[I’m back. What changed?](gym/projects/README.md#im-back-what-changed)** You reviewed A. CI ran on B. Another agent put A back. Can the agent spot the missing test even when the file looks unchanged?
 
 **[Two chats, one exception](https://thisone-skill.vercel.app/threads.html)**. Can your planner pick up a new project rule without carrying a one-off exception into the next build? Try three prompts and check the files in your browser.
 

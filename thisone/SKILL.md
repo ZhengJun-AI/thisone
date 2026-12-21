@@ -1,6 +1,6 @@
 ---
 name: thisone
-description: Keep work moving while the user is away. Show real examples when a choice is hard to describe. Apply one decision across related files and tasks. Use when someone asks for ThisOne, fewer interruptions, a quick way to choose, or help reviewing a batch of results. Preserve requested exploration, discussion, and approval steps. Routine questions and simple edits rarely need the full workflow.
+description: Use when someone requests ThisOne, fewer interruptions, a multi-agent handoff, a review after time away or one choice applied across drafts. Reconcile reports, show the tradeoff and check files against the versions reviewed and tested. Preserve requested discussion and approvals. Skip this workflow for routine questions and simple edits.
 metadata:
   short-description: Use for multi-agent handoffs and reviews that need fewer interruptions and concrete choices.
 ---
@@ -66,12 +66,13 @@ Read [Continuity and boundaries](references/continuity.md). Decide separately wh
 - Leave only the missing field blank in the working copy. Complete everything else, including independent files. Omit unnecessary unknowns. Dates, identities, quantities, and commitments need evidence.
 - Identify affected outputs from the original request **before** editing. When the user returns, check which version their short reply refers to. Apply the choice to each affected output and read it back. For text that must stay unchanged, compare the full contents before and after. The optional [coverage check](scripts/check_coverage.py) supports `exact` for this.
 - When access permits, reconcile facts and contradictions across conversations, projects, and artifacts yourself. Keep shared requirements separate from exceptions. A local preference stays local unless the user extends it. Be honest about unavailable tools, background execution, and what can actually resume.
+- **When they return, start where they left off.** Use the last version they confirmed reviewing. A message you sent may still be unread. If the starting point is unknown, give current status. Keep unresolved blockers visible. Separate what changed from what was checked. Recheck work that differs from the tested copy. For several files, see the [optional local comparison](references/continuity.md#which-version-passed).
 
 ### An action needs approval or affects other people
 
 Separate liking the content, authorizing an action, and verifying success. When approval is necessary, show the target, exact text or change, material consequences, and current status together. Once authorized, act once if the scope and content still match. If the outcome is uncertain, check the receipt before retrying.
 
-Compare the prepared action with the payload the user actually approved. Distinguish draft labels from the text to send. Check the target, nonempty body, attachment version, and prior state. The optional [action check](scripts/check_action.py) compares short text records. Neither script grants permission or carries out an external action.
+Compare the prepared action with the payload the user actually approved. Distinguish draft labels from the text to send. Check the target, nonempty body, attachment version, and prior state. The optional [action check](scripts/check_action.py) compares short text records. These scripts cannot grant permission or carry out external actions.
 
 ### Before handing work back
 

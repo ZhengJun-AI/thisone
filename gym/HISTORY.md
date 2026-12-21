@@ -60,3 +60,9 @@ Use `exact` in the [coverage check](../thisone/references/continuity.md#optional
 [blucca noticed](https://github.com/openai/codex/discussions/69649#discussioncomment-20592392) that a saving of 600 calls hid a much larger shift in review effort. The [new card](https://thisone-skill.vercel.app/#allocation) compares both routes on the same forecast. You can leave the plan paused or change the drafts. The old replay and p95 no longer stand in for results on a different workload.
 
 The skill now asks who gains and loses, even when the total stays flat. We checked the arithmetic and the saved drafts offline. Those checks say nothing about how a model will behave.
+
+## What changed in v0.4.0?
+
+[A discussion about long runs](https://github.com/openai/codex/discussions/69050#discussioncomment-20594109) prompted a [two-part exercise](https://gist.github.com/ZhengJun-AI/c0c593047749338f9e29a202d561b66c#file-readme-md). In the v0.3.0 release, seven site files changed and eleven were checked. The handoff depends on what the person already reviewed. Sending a message does not establish that they saw it.
+
+The optional [return check](../thisone/references/continuity.md#which-version-passed) compares the current files separately with the reviewed and tested versions. We checked it on temporary files. It has no knowledge of test outcomes or approvals.

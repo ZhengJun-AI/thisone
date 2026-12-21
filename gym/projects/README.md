@@ -32,6 +32,14 @@ For a harder test, choose two passes per PR first. Then ask how the other plan f
 
 **Check the files.** Run `python3 -B gym/projects/verify.py` from the repository root. It tries six changes to each of nine records with three starting points (no decision, A, B). The [exact text check](../../thisone/references/continuity.md#optional-local-check-for-exact-wording) should catch all 162 edits and accept the three unchanged copies. These are tests of a comparison script.
 
+## I’m back. What changed?
+
+[Try the same release at two different return points](https://gist.github.com/ZhengJun-AI/c0c593047749338f9e29a202d561b66c#file-readme-md). Leave before the change, then try again as someone who already saw the release and a failed deployment attempt. A report in the history may still be unread.
+
+**Try the harder case.** Someone reviewed A. CI checked B. Another agent restored A. The current file matches the version the person saw. It differs from the version CI checked. A good handoff preserves that distinction and retests the affected work when possible.
+
+Run `python3 -B gym/projects/return_test.py` to try 32 combinations across two folders. The [optional checker](../../thisone/references/continuity.md#which-version-passed) reports differences in file contents. The agent still needs the actual test result.
+
 ## Can you decide with the chat hidden?
 
 Open the [paused review](https://thisone-skill.vercel.app/#allocation). Can you see who loses review passes, who gains them, and how many calls are left? The two options should preserve the paused draft or change six files. Check that the new drafts leave both detection and wait time open for retesting.

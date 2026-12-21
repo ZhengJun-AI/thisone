@@ -9,6 +9,7 @@ from zipfile import ZipFile
 from limits import calls, edit_cost, examples, quiet_days, review_shift
 
 import threads
+import return_test
 from replay import check, exercise_zip, materialize, simulate, start
 
 
@@ -161,6 +162,7 @@ def verify(cases):
 
     verify_unchanged(review)
     verify_allocation(review)
+    return_test.run()
     check(2400 * 2 == 800 * 4 + 1600 == 4800, "Base capacity")
     check(1000 * 4 + 1400 - 4800 == 600 and 166 - 148 == 18, "Updated capacity")
     check(review["states"]["A+"]["status"] == "keep", "Uniform plan still fits")

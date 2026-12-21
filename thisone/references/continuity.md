@@ -38,6 +38,37 @@ When tools and access allow, carry the decision across projects yourself. Check 
 4. **Read the results back.** Verify every affected output. Check one important exception that should have stayed unchanged.
 5. **Let people pause.** A short note about what is ready and what remains open is enough. Skipping a decision is neither a rejection nor permission to act.
 
+Start with the change since the last version the person confirmed seeing. If you have no such point, give a current status. Carry forward any unresolved blocker, even if you mentioned it earlier. Leave out resolved detours unless the person knew about them or they still affect the decision.
+
+> **Last saw the previous version** · Seven site files changed. All eleven match the release. The review now shows who gets fewer passes.
+>
+> **Already saw the release and a deployment failure** · The site is live. All eleven files match. No action needed.
+
+### Which version passed?
+
+A person reviewed A. CI ran on B. The file is back at A. A comparison with the reviewed version shows no change, but the CI result belongs to another version. Rerun the relevant test when authorized. Otherwise, say what remains unchecked.
+
+For a few files, compare them directly. For a batch, [check_return.py](../scripts/check_return.py) can take local fingerprints. Use it only when the files are in scope and keeping temporary records is appropriate. It needs Python 3.9 or later. The agent handles the records. Never ask the user to maintain them.
+
+From the same workspace, list the relevant files and test inputs each time. Use a private temporary directory outside the project. Set `tool` to the installed script and `marks` to that directory. Run each line at the indicated point.
+
+```sh
+# Only when the exact version the person reviewed is available
+python3 -I -B "$tool" record -- app/config.py docs/guide.md > "$marks/reviewed"
+
+# At the check, on the exact inputs used by the test
+python3 -I -B "$tool" record -- app/config.py docs/guide.md > "$marks/checked"
+
+# At handoff
+python3 -I -B "$tool" compare --reviewed "$marks/reviewed" --checked "$marks/checked" -- app/config.py docs/guide.md
+```
+
+The numbers refer to the final file list, starting at 1. If `different_from_review` is `[]` and `different_from_check` is `[1]`, both files match what the person saw. The first file differs from the tested version. Omit any unavailable checkpoint. `null` means unknown. Missing files have their own list.
+
+Exit code 1 flags a missing file or a difference from the checked copy. Code 2 means invalid input or a read problem. Code 0 can include changes since review. Always verify the test result itself. Matching bytes alone cannot prove a pass, deployment, approval or unchanged dependencies outside the list.
+
+Keep fingerprints private and discard temporary records after use. Use relative paths to regular files in a stable workspace. The tool reads only named files and records and accepts up to 512 targets. Avoid secrets and links. Use an immutable build artifact if the workspace is changing.
+
 ## Before sending or publishing
 
 There are three separate questions.
