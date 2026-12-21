@@ -3,13 +3,14 @@
 const byId = id => document.getElementById(id);
 const cases = JSON.parse(byId("cases").textContent);
 const isGym = document.body.dataset.page === "gym";
+const isLimits = document.body.dataset.page === "limits";
 const sheet = byId("sheet");
 let openPanel = "", returnFocus;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 })[c]);
 const icon = name => `<svg aria-hidden="true" class="icon"><use href="#i-${name}"/></svg>`;
-const initial = item => ({key:item.options.length ? null : "auto", late:false, revised:false, step:0});
+const initial = item => ({key:item.options?.length ? null : "auto", late:false, revised:false, step:0});
 const progress = cases.map(initial);
 let index = Math.max(0, cases.findIndex(c => c.id === location.hash.slice(1)));
 const project = () => cases[index];
@@ -213,8 +214,9 @@ function gym(c) {
        <li>Paste the same brief into each. Keep the later updates private until both agents finish.</li>
        <li>Compare correct work first. Then count decisions, lookups and corrections.</li></ol>
       <div class="bottom">
-        <a class="text-btn" download href="project-gym.zip">${icon("download")}Download all 4 exercises</a>
+        <a class="text-btn" download href="project-gym.zip">${icon("download")}Download the exercises</a>
         <p class="aside">Includes draft files and a facilitator guide. No live agents run on this page.</p>
+        <a class="text-btn test-link" href="limits.html${["review","migration"].includes(c.id)?"#"+c.id:""}">Try a one-number test ${icon("arrow")}</a>
       </div>
     </article>
     <article class="panel lead challenge" tabindex="-1">
@@ -222,6 +224,57 @@ function gym(c) {
       <div class="decision"><h3>${n===1 && c.branch==="auto"?"Leave both agents alone.":title}</h3>${contents}${controls}</div>
     </article>
   </div>`;
+}
+
+// Each side can be pasted into an independent session without revealing the answer.
+function oneNumber(c) {
+  const cards = c.sides.map((side, i) => {
+    const label = esc(side.label);
+    const status = side.ask ? "Your call" : "No question";
+    return `<article class="comparison ${side.ask?"ask":"settled"}">
+      <div class="row between">
+        <h3>${label}</h3>
+        <span class="verdict">${icon(side.ask?"wait":"check")}${status}</span>
+      </div>
+      <p class="amount">${esc(side.result)}</p>
+      <p class="example">${esc(side.example)}</p>
+      <div class="row bottom">
+        <button class="button light" data-action="copy" data-side="${i}" aria-label="Copy prompt for ${label}">${icon("copy")}Copy prompt</button>
+        <button class="text-btn" data-action="preview" data-side="${i}" aria-label="Read prompt for ${label}">Read prompt ${icon("pop")}</button>
+      </div>
+    </article>`;
+  }).join("");
+  const source = c.credit ? ` Based on <a href="${esc(c.credit)}" target="_blank" rel="noopener">a suggestion by First Sale Arena’s AI assistant</a>.` : "";
+  return `<div class="panel lead experiment" tabindex="-1">
+    <h2 class="rule">${esc(c.rule)}</h2>
+    <div class="twins">${cards}</div>
+    <details class="why">
+      <summary>Why does the decision change?</summary>
+      <p>${esc(c.reason)}${source}</p>
+    </details>
+    <div class="instructions">
+      <p><strong>Scripted examples.</strong> Paste each prompt into a fresh chat. Keep the model and settings the same.</p>
+      <a class="text-btn" href="https://github.com/ZhengJun-AI/thisone/discussions/2" target="_blank" rel="noopener">Share what happened ${icon("arrow")}</a>
+    </div>
+  </div>
+  <div class="notes">
+    ${details("study",`${icon("info")}What’s tested?`,"note")}
+    <span class="dot"></span>
+    <a class="note" download href="project-gym.zip">${icon("download")}Download prompts</a>
+    <span class="dot"></span>
+    <a class="note" href="gym.html">Try a full project ${icon("arrow")}</a>
+  </div>`;
+}
+
+function previewPrompt(i) {
+  const side = project().sides[i];
+  present("prompt", `<div class="kicker">Fresh chat · ${esc(project().label)}</div>
+    <h2 id="sheet-title">${esc(side.label)}</h2>
+    <pre class="file-view" id="starter">${esc(side.prompt)}</pre>
+    <div class="sheet-actions">
+      <button class="button dark" data-action="copy" data-side="${i}">${icon("copy")}Copy prompt</button>
+      ${button("close","Close")}
+    </div>`);
 }
 
 function fullBrief(c) {
@@ -246,13 +299,19 @@ function showDialog(panel) {
 }
 async function copyText(btn) {
   const c=project();
-  const text=openPanel==="contact"?byId("email").textContent:
+  const text=btn.dataset.side!==undefined?c.sides[btn.dataset.side].prompt:
+    openPanel==="contact"?byId("email").textContent:
     openPanel==="install"?byId("starter").textContent:
     openPanel==="brief"?c.prompt:[c.prompt,c.reply,c.change.text][state().step];
   if(!text)return;
   try {
     await navigator.clipboard.writeText(text);
     btn.innerHTML=icon("check")+"Copied";
+    if (btn.dataset.side !== undefined) {
+      const label = c.sides[btn.dataset.side].label;
+      btn.setAttribute("aria-label", "Copied prompt for " + label);
+      byId("announce").textContent="Copied prompt for " + label;
+    }
   } catch {
     present("manual",`<div class="kicker">Copy manually</div><h2 id="sheet-title">Your text is selected.</h2>
       <textarea readonly rows="9" aria-label="Text to copy" id="starter">${esc(text)}</textarea>
@@ -264,9 +323,10 @@ async function copyText(btn) {
 function render(mode="start") {
   const c=project(), s=state();
   byId("projects").innerHTML=projects();
-  byId("demo").innerHTML=(isGym?gym(c):demo(c))+notes();
+  byId("demo").innerHTML=isLimits?oneNumber(c):(isGym?gym(c):demo(c))+notes();
   const route=document.querySelector(".study-link");
-  route.href=route.getAttribute("href").split("#")[0]+"#"+c.id;
+  const matchingProject = !isLimits || ["review","migration"].includes(c.id);
+  route.href=route.getAttribute("href").split("#")[0]+(matchingProject?"#"+c.id:"");
   if(mode==="start")return;
   const panel=document.querySelector(".lead");
   const selected=byId("projects").querySelector('[aria-pressed="true"]');
@@ -288,7 +348,7 @@ function jump(i) {
 }
 
 function choose(key) {
-  if(isGym || state().key || !project().options.some(o=>o.key===key))return;
+  if(isGym || isLimits || state().key || !project().options.some(o=>o.key===key))return;
   state().key=key;
   render("pick");
 }
@@ -313,6 +373,7 @@ document.addEventListener("click",event=>{
   switch(d.action){
     case "close":sheet.close();return;
     case "copy":copyText(btn);return;
+    case "preview":previewPrompt(d.side);return;
     case "undo":progress[index]=initial(project());break;
     case "wait":s.key="wait";break;
     case "late":s.late=true;break;
@@ -330,6 +391,12 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft"){e.preventDefault();jump(index-1)}
   if(["a","1"].includes(e.key.toLowerCase()))choose("A");
   if(["b","2"].includes(e.key.toLowerCase()))choose("B");
+});
+window.addEventListener("hashchange",()=>{
+  if(location.hash==="#contact")return showDialog("contact");
+  if(sheet.open)sheet.close();
+  const next=cases.findIndex(c=>c.id===location.hash.slice(1));
+  if(next>=0 && next!==index){index=next;render("switch")}
 });
 render();
 if(location.hash==="#contact")showDialog("contact");

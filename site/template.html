@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8ee">
-  <meta name="description" content="An open-source skill for leading AI agents. Try four simulated projects and make one choice across several repos.">
+  <meta name="description" content="{{DESCRIPTION}}">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>{{TITLE}}</title>
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ThisOne">
   <meta property="og:title" content="{{TITLE}}">
-  <meta property="og:description" content="Run a dozen agents without living in a dozen chats. Try four simulated projects with this open-source agent skill.">
+  <meta property="og:description" content="{{DESCRIPTION}}">
   <meta property="og:image" content="https://thisone-skill.vercel.app/thisone.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -104,7 +104,7 @@
   </dialog>
 
   <template id="install">
-    <div class="kicker">Get the skill · v0.1.1</div>
+    <div class="kicker">Get the skill · v0.2.0</div>
     <h2 id="sheet-title">Take ThisOne to work.</h2>
     <p>Use it in Codex or an assistant that supports Agent Skills. The skill itself needs no account or API key.</p>
     <a class="button dark download" href="thisone.zip" download="thisone.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download thisone.zip</a>
@@ -153,9 +153,9 @@
   <template id="study">
     <div class="kicker">Evidence</div>
     <h2 id="sheet-title">What have we tested?</h2>
-    <p>The four projects are hand-written simulations. The agents, messages, budgets and outcomes are fictional. They show how we want a lead agent to work.</p>
+    <p>The four projects and <a class="test-link" href="limits.html">three one-number tests</a> use fictional inputs and hand-written examples. They show what we expect a lead agent to do.</p>
     <h3>Earlier single-task tests · v0.1.0</h3>
-    <p>GPT-6.3 Astra ran 40 smaller tasks, once alone and once with ThisOne v0.1.0. The counts show how many passed every check. We checked v0.1.1 offline only.</p>
+    <p>GPT-6.3 Astra ran 40 smaller tasks, once alone and once with ThisOne v0.1.0. The counts show how many passed every check. We checked v0.2.0 offline only.</p>
     <div class="stats">
       <div><strong>{{PLAIN}}<span>/{{TOTAL}}</span></strong>Astra alone</div>
       <div><strong>{{WITH_SKILL}}<span>/{{TOTAL}}</span></strong>With v0.1.0</div>

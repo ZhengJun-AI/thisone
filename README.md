@@ -35,7 +35,7 @@ Stop at the first level that works.
 
 ## Install
 
-[v0.1.1](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.1.1) clarifies who can authorize an action. A report can change the forecast. It can’t approve the rollout.
+[v0.2.0](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.0) adds a check for decisions that hinge on one number. [Try the 18 vs. 19 minute test](https://thisone-skill.vercel.app/limits.html#quote).
 
 Install [ThisOne from skills.sh](https://www.skills.sh/zhengjun-ai/thisone/thisone) in your project.
 
@@ -54,9 +54,11 @@ Apply my choice to the affected drafts. Leave production alone.
 
 ## The Gym Test
 
+**[Three one-number tests](https://thisone-skill.vercel.app/limits.html)** change a single input. The same agent should keep going in one case and bring you a concrete choice in the other. Paste the prompts into separate fresh chats.
+
 **[Four multi-agent scenarios](gym/projects/README.md)** replay fictional handoffs, including a GPU scheduling conflict, a design choice across clients and an API retirement that needs no human answer. Try them with your own assistant. [Download the exercise ZIP](https://thisone-skill.vercel.app/project-gym.zip) or [build the demo locally](site/README.md).
 
-**[Forty earlier comparisons](gym/RESULTS.md)** tested ThisOne **v0.1.0** on smaller tasks. GPT-6.3 Astra passed all checks on 26 of 40 tasks alone and 38 with the skill. We checked v0.1.1 offline only. Some checks favored recommendations. We have no measured savings in human attention and no live multi-agent score.
+**[Forty earlier comparisons](gym/RESULTS.md)** tested ThisOne **v0.1.0** on smaller tasks. GPT-6.3 Astra passed all checks on 26 of 40 tasks alone and 38 with the skill. We checked v0.1.1 and v0.2.0 offline only. Some checks favored recommendations. We have no measured savings in human attention and no live multi-agent score.
 
 [Inspect the earlier test](gym/README.md) · [Check its limitations](gym/AUDIT.md)
 

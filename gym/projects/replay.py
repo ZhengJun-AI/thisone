@@ -5,6 +5,8 @@ import io
 import json
 import zipfile
 
+from limits import exercise_files
+
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "cases.json"
 
@@ -143,6 +145,7 @@ def exercise_zip(cases):
         ]
         guide.extend("- " + line for line in c["checks"])
         contents[prefix + "facilitator.md"] = "\n".join(guide) + "\n"
+    contents.update(exercise_files())
     return pack(contents)
 
 

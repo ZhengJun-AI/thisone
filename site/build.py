@@ -18,6 +18,7 @@ SITE_FILES = [
     "template.html",
     "style.css",
     "app.js",
+    "limits.css",
     "assets/valley.svg",
     "assets/mark.svg",
     "assets/thisone.png",
@@ -29,9 +30,10 @@ def read(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
-PROJECT_FILES = ("README.md", "RUN.md", "cases.json", "verify.py", "replay.py")
+PROJECT_FILES = ("README.md", "RUN.md", "cases.json", "verify.py", "replay.py", "limits.py")
 sys.path.insert(0, str(GYM / "projects"))
 import replay
+import limits
 
 
 def source_files():
@@ -62,11 +64,13 @@ def data_uri(file, mime):
     return "data:" + mime + ";base64," + base64.b64encode(file.read_bytes()).decode("ascii")
 
 
-def render(cases, gym=False):
+def render(cases, mode="demo"):
+    gym = mode == "gym"
     scores = read(GYM / "results/trials.json")["summary"]["all_checks"]
     info = {
         "TITLE": "ThisOne — Project Gym" if gym else "ThisOne — AI does the work. You choose.",
-        "MODE": "gym" if gym else "demo",
+        "MODE": mode,
+        "DESCRIPTION": "An open-source skill for leading AI agents. Try four simulated projects and make one choice across several repos.",
         "HOME": "index.html" if gym else "#top",
         "NAV": "Demo" if gym else "Gym Test",
         "NAV_HREF": "index.html" if gym else "gym.html",
@@ -77,6 +81,16 @@ def render(cases, gym=False):
         else "Run a dozen agents without living in a dozen chats.",
     }
     css = (SITE / "style.css").read_text(encoding="utf-8")
+    if mode == "limits":
+        info.update({
+            "TITLE": "ThisOne — One number. Should your agent ask?",
+            "HOME": "index.html",
+            "HEADING": "One number.",
+            "ACCENT": "Should it ask?",
+            "INTRO": "Two prompts. One small change. Only one needs your call.",
+            "DESCRIPTION": "Try three paired prompts in fresh chats. Spot agents that interrupt too early or make a decision you reserved.",
+        })
+        css += "\n" + (SITE / "limits.css").read_text(encoding="utf-8")
     for name in FONTS:
         css = css.replace(
             "assets/" + name + ".woff2", data_uri(ASSETS / (name + ".woff2"), "font/woff2")
@@ -84,7 +98,7 @@ def render(cases, gym=False):
     css = css.replace("assets/valley.svg", data_uri(ASSETS / "valley.svg", "image/svg+xml"))
     inserts = {
         **info,
-        "URL": "https://thisone-skill.vercel.app/" + ("gym.html" if gym else ""),
+        "URL": "https://thisone-skill.vercel.app/" + (mode + ".html" if mode != "demo" else ""),
         "MARK": data_uri(ASSETS / "mark.svg", "image/svg+xml"),
         "CSS": css,
         "SCRIPT": (SITE / "app.js").read_text(encoding="utf-8"),
@@ -117,7 +131,8 @@ def build(output):
     files = {
         "thisone.png": source["site/assets/thisone.png"],
         "index.html": render(cases).encode(),
-        "gym.html": render(cases, gym=True).encode(),
+        "gym.html": render(cases, mode="gym").encode(),
+        "limits.html": render(limits.examples(), mode="limits").encode(),
         "basics.html": source["gym/compare.html"],
         "project-gym.zip": replay.exercise_zip(cases),
         "thisone.zip": source["thisone.zip"],

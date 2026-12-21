@@ -28,3 +28,7 @@ For the [v0.1.0 experiment](RESULTS.md), GPT-6.3 Astra did the work as well as t
 ## What changed in v0.1.1?
 
 The skill now says how to handle an instruction embedded in a third-party report. A partner can supply a new traffic count. Only someone with authority can approve a rollout. We checked the package and replayed the archived results offline. The model scores above still describe the earlier versions.
+
+## What changed in v0.2.0?
+
+One minute can turn a break-even quote into a loss. We added a rule for checking limits and verifying the fallback. [Three pairs of prompts](projects/README.md) let you try both sides of a decision in fresh chats. The exercises are scripted. We checked the arithmetic and packaging offline and kept the original experiment intact.

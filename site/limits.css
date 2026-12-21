@@ -1,0 +1,76 @@
+/* Two near-identical briefs. Keep both handoffs in sight. */
+.experiment { max-width: 960px; margin: auto; padding: 22px 24px 19px }
+.rule { font-size: 17px; line-height: 1.4; letter-spacing: -.025em; font-weight: 575; text-align: center; text-wrap: balance }
+.twins { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block: 18px 12px }
+.comparison {
+  --tint: #eef6e9;
+  --badge: #d4ebca;
+  --accent: #175533;
+  display: flex;
+  flex-direction: column;
+  padding: 19px 21px;
+  border-radius: 17px;
+  background: var(--tint);
+}
+.comparison.ask { --tint: #fcf3e6; --badge: #f7e2c2; --accent: #813f19 }
+.comparison h3 { font-size: clamp(24px,2.4vw,34px); font-variant-numeric: tabular-nums; font-weight: 635 }
+.verdict {
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  background: var(--badge);
+  white-space: nowrap;
+}
+.verdict .icon { width: 16px; height: 16px; stroke-width: 2.35 }
+.amount { font-size: 16px; font-weight: 650; color: var(--accent); margin-top: 3px; letter-spacing: -.018em }
+.example { margin-top: 14px; font-size: 16px; letter-spacing: -.018em; text-wrap: pretty }
+.comparison .bottom { gap: 18px }
+.comparison .button { min-height: 38px; padding: 7px 16px; font-size: 14px; background: var(--paper) }
+.why { color: #244c40; font-size: 15px; margin-block: 0 10px }
+.why summary { width: fit-content; padding: 6px 0; cursor: pointer; font-weight: 650; letter-spacing: -.02em }
+.why summary:hover, .why a { text-decoration: underline; text-underline-offset: 3px }
+.why p { margin: 3px 0 8px; max-width: 80ch; color: #36554a }
+.instructions { display: flex; align-items: center; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px }
+.instructions p { font-size: 13.5px; color: #425e51; text-wrap: pretty }
+.instructions a { font-size: 14px; flex-shrink: 0 }
+@media (max-width: 860px) {
+  .experiment { padding: 16px }
+  .rule { font-size: 15px }
+  .twins { grid-template-columns: 1fr; gap: 10px; margin-block: 13px 8px }
+  .comparison { padding: 15px }
+  .comparison h3 { font-size: 24px }
+  .amount, .example { font-size: 15px }
+  .example { margin-top: 6px }
+  .comparison .bottom { padding-top: 12px }
+  .instructions { flex-direction: column; align-items: flex-start; gap: 6px }
+  .instructions a { min-height: 32px }
+  .notes a:first-of-type { display: inline-flex; flex-basis: auto }
+}
+@media (max-width: 590px) {
+  .flock { display: none }
+  h1 { font-size: clamp(26px,7.15vw,40px) }
+  .projects { display: flex; border-radius: 26px; gap: 0; padding: 3px }
+  .projects button { padding-inline: 4px; font-size: 12px; min-height: 37px }
+  .projects .icon { display: none }
+  .experiment { padding: 12px }
+  .rule { font-size: 14px; text-align: left; text-wrap: pretty }
+  .comparison { padding: 13px; border-radius: 13px }
+  .comparison h3 { font-size: 22px }
+  .verdict { font-size: 12px; padding: 4px 8px; gap: 4px }
+  .amount, .example { font-size: 14px }
+  .why { font-size: 14px; margin-bottom: 6px }
+  .comparison .button { min-height: 36px; padding: 6px 12px; font-size: 13px }
+}
+@media (max-width: 374px) {
+  .projects button { font-size: 11.5px; padding-inline: 2px }
+  .comparison h3 { font-size: 19px }
+  .comparison { padding: 11px }
+  .verdict { font-size: 11px; padding: 4px 6px }
+  .verdict .icon { width: 13px }
+  .notes { padding-inline: 6px; font-size: 11px }
+}

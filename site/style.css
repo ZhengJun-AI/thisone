@@ -349,6 +349,8 @@ a.note { font-weight: 670; color: #18573b }
 .diff ins::before { content:"+ "; font-weight: 700 }
 .file-view { font: 450 15px/1.55 var(--sans) }
 .testing .panel-title { margin-bottom: 18px }
+.gym-intro .test-link { margin-top: 12px }
+#sheet-content .test-link { text-decoration: underline; text-underline-offset: 3px }
 .gym-intro .steps { font-size: 15px; color: #365348; letter-spacing: -.014em; margin-bottom: 0 }
 .gym-intro .aside { line-height: 1.45; margin-top: 6px; text-wrap: pretty }
 .gym-rules { font-size: 15px; margin: 15px 0; padding: 15px 0; border-block: 1px solid var(--line); color: #40564d }

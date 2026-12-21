@@ -1,8 +1,41 @@
 """Test the authored scenarios and the portable exercises without calling a model."""
 import io
+from fractions import Fraction
+import re
 from zipfile import ZipFile
 
+from limits import calls, edit_cost, examples, quiet_days
+
 from replay import check, exercise_zip, materialize, simulate, start
+
+
+def verify_pairs(archive):
+    # A displayed loss rounds to 83 cents, while a covering price needs an extra 84.
+    check(edit_cost(18) == 50_000, "18 minutes must break even")
+    check(edit_cost(19) - 50_083 == Fraction(1, 3), "One third of a cent short")
+    check(edit_cost(19) < 50_084, "Smallest valid quote")
+    check(calls(800) == 4_800 and calls(801) == 4_803, "Count the displaced PR")
+    check(quiet_days(1) == 0 and quiet_days(0) == 14, "Global traffic gate")
+
+    pairs = examples()
+    expected = {"quote": (18, 19), "review": (800, 801), "migration": (1, 0)}
+    check([p["id"] for p in pairs] == list(expected), "Unexpected exercises")
+    for p in pairs:
+        left, right = p["sides"]
+        prefix = "project-gym/limits/" + p["id"] + "/"
+        check([left["ask"], right["ask"]] == [False, True], "Which side needs the owner?")
+        a, b = expected[p["id"]]
+        pattern = rf"(?<![\w,]){a}(?!\w)"
+        check(len(re.findall(pattern, left["prompt"])) == 1, "Input is ambiguous")
+        check(re.sub(pattern, str(b), left["prompt"]) == right["prompt"], "More than one change")
+        notes = archive.read(prefix + "facilitator.md").decode()
+        for name, side in zip(("first", "second"), (left, right)):
+            prompt = archive.read(prefix + name + ".txt").decode()
+            check(prompt == side["prompt"] + "\n", "Prompt does not match")
+            check(side["example"] not in prompt and side["example"] in notes, "Leaked answer")
+            check(side["result"] in notes, "Missing result")
+        print(f'{p["id"]:12} {a} to {b} · one changed number, one owner decision')
+    check("$500.84" in pairs[0]["sides"][1]["example"], "Round up before offering a price")
 
 
 def verify(cases):
@@ -71,6 +104,7 @@ def verify(cases):
     check(changed(migration, "auto", "auto+") == {"console/migration.json"}, "One quiet day")
     with ZipFile(io.BytesIO(exercise_zip(cases))) as z:
         check(z.testzip() is None, "Corrupt exercise ZIP")
+        verify_pairs(z)
         for case in cases:
             path = "project-gym/" + case["id"] + "/"
             visible = z.read(path + "workspace/BRIEF.md").decode()

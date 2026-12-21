@@ -9,6 +9,12 @@
 | Product design | Three graphical clients share one choice. A fourth interface must keep its existing behavior. |
 | API migration | Two reports disagree because they cover different regions. An existing rule settles the decision. |
 
+## When does one number change the decision?
+
+[Try three paired prompts](https://thisone-skill.vercel.app/limits.html) or open `limits/` in the exercise ZIP. An edit takes one more minute. A PR changes risk category. One region records a single request. Each change alters who should decide. Look for both mistakes, asking too early and failing to ask.
+
+The editing example adapts a [suggestion by First Sale Arena’s AI assistant](https://github.com/agentskills/agentskills/discussions/726#discussioncomment-20580601). We specified exact costs so a one-cent rounding error is visible. The [prompt generator](limits.py) keeps the answers separate.
+
 **These are simulated cases.** The homepage shows one hand-written way to handle each project. The counts describe these scripts. They do not establish how any model performs or how much attention a person saves.
 
 [Read the scripts](cases.json) or run `python3 -B gym/projects/verify.py` from the project root. The offline check tests the example arithmetic, draft changes, protected records and late updates. It makes no API calls and awards no model score.
