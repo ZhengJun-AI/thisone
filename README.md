@@ -35,7 +35,7 @@ Stop at the first level that works.
 
 ## Install
 
-[v0.2.1](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.1) makes each choice readable on its own. [Pick B and change the forecast](https://thisone-skill.vercel.app/#review). Can you decide what to do next without going back?
+[v0.2.2](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.2) adds a short description for Codex catalogs that support it. The full instructions are unchanged.
 
 Install [ThisOne from skills.sh](https://www.skills.sh/zhengjun-ai/thisone/thisone) in your project.
 

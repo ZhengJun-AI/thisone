@@ -1,6 +1,8 @@
 ---
 name: thisone
 description: Keep work moving while the user is away. Show real examples when a choice is hard to describe. Apply one decision across related files and tasks. Use when someone asks for ThisOne, fewer interruptions, a quick way to choose, or help reviewing a batch of results. Preserve requested exploration, discussion, and approval steps. Routine questions and simple edits rarely need the full workflow.
+metadata:
+  short-description: Use for multi-agent handoffs and reviews that need fewer interruptions and concrete choices.
 ---
 
 # ThisOne

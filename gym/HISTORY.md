@@ -36,3 +36,9 @@ One minute can turn a break-even quote into a loss. We added a rule for checking
 ## What changed in v0.2.1?
 
 Can you decide from the visible question alone? A [report about a picker obscuring the previous message](https://github.com/anthropics/claude-code/issues/62493) prompted a check of our own demo. “Switch draft to A” relied on memory. The button now names the change and the card shows its cost. In the research exercise, losing two slots now produces a concrete four-run proposal for either research goal. The original runs stay paused. These checks were offline.
+
+## What changed in v0.2.2?
+
+[Eliot5566 spotted a mix-up](https://github.com/agentskills/agentskills/discussions/728#discussioncomment-20586795). The UI already had a short label. Some Codex catalogs look for a different field, `metadata.short-description` in `SKILL.md`. We added that field and checked both values separately with a local `skills/list` request. The instructions are unchanged.
+
+The [two-chat exercise](https://thisone-skill.vercel.app/threads.html) checks five fictional records and asks whether you had to repeat a decision. Correct files alone can hide extra work for the person reviewing them.
