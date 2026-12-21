@@ -11,7 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 })[c]);
 const icon = name => `<svg aria-hidden="true" class="icon"><use href="#i-${name}"/></svg>`;
-const initial = item => ({key:item.options?.length ? null : "auto", late:false, revised:false, step:0, explaining:false});
+const initial = item => ({key:item.options?.length ? null : "auto", late:false, revised:false, held:false, step:0, explaining:false});
 const progress = cases.map(initial);
 let index = Math.max(0, cases.findIndex(c => c.id === location.hash.slice(1)));
 const project = () => cases[index];
@@ -101,6 +101,39 @@ function bullets(rows) {
   return `<ul class="tasks">${rows.map(row=>`<li>${icon("check")}<span>${esc(row)}</span></li>`).join("")}</ul>`;
 }
 
+// Both sides of this comparison use today's forecast. Only the drafts can change.
+function reviewUpdate(c) {
+  const s=state(), a=c.change.allocation;
+  const n=value=>value.toLocaleString("en-US");
+  const signed=value=>(value<0?"−":value>0?"+":"")+n(Math.abs(value));
+  const title=s.revised?"Two passes per PR drafted.":s.held?"Plan B stays on hold.":`Plan B is ${n(-a.net)} calls over budget.`;
+  const action=s.revised?"Six drafts updated. Retest before rollout.":
+    s.held?"The original draft is paused. No switch made.":"I’d draft two passes per PR and retest.";
+  const options=s.revised?"":s.held?button("reconsider","Review the alternative","text-btn"):
+    button("fallback","Draft 2 passes per PR","button dark")+button("hold","Keep B on hold","under");
+  const inspect=s.revised?"Inspect 6 drafts":"Inspect paused draft";
+  return `<h3>${esc(title)}</h3>
+    <p class="context">High-risk PRs rose from 800 to ${n(c.change.highRisk)} of 2,400. Production stays off.</p>
+    <div class="twist allocation">
+      <table aria-label="Daily review effort from plan B to two passes per PR">
+        <thead><tr><th scope="col">PR group</th><th scope="col">Passes each</th><th scope="col" aria-label="Change in daily calls">Calls/day</th></tr></thead>
+        <tbody>${a.rows.map(row=>`<tr>
+          <th scope="row">${n(row.count)} ${esc(row.group)}</th>
+          <td>${row.before} → ${row.after}</td><td>${signed(row.delta)}</td>
+        </tr>`).join("")}</tbody>
+        <tfoot><tr><th scope="row" colspan="2">${n(a.before)} → ${n(a.after)} calls/day</th><td>${signed(a.net)}</td></tr></tfoot>
+      </table>
+      <p>Daily cap ${n(a.cap)} calls · ${n(a.spare)} spare with two passes</p>
+    </div>
+    <p class="old-replay">${esc(c.change.effect)}</p>
+    <p class="reason">${icon("spark")}<strong>${esc(action)}</strong></p>
+    <div class="row between bottom review-links">
+      ${details("changes",`${inspect} ${icon("pop")}`)}
+      ${button("earlier",`${icon("reset")}Back to 10:30`,"under")}
+    </div>
+    ${options?`<div class="row between review-actions">${options}</div>`:""}`;
+}
+
 function followThrough(c) {
   const s=state();
   const current = changes();
@@ -117,20 +150,18 @@ function followThrough(c) {
     ${current.changes.length ? review : details("evidence","See evidence")}</div>`;
 
   if(s.late) {
+    if(c.id==="review" && s.key==="B")return reviewUpdate(c);
     const affected=["*",effectiveKey()].includes(c.change.on);
     const proposal=c.change.proposals?.[effectiveKey()];
-    const fallback=c.id==="review" && current.status==="hold";
     const status=proposal?"Run paused · Smaller draft ready":
-      s.revised?"Draft updated to two passes per PR":
       ({hold:"Draft on hold",partial:"One client paused",keep:"Your decision still stands",advance:"No new decision"})[current.status];
     return `<h3>${esc(c.change.title)}</h3>
       <p class="context">${esc(c.change.summary || c.change.text)}</p>
       <div class="twist"><strong>${esc(status)}</strong>
       <p>${esc(affected?c.change.effect:c.change.other)}</p>
       ${proposal?`<p>${esc(proposal.summary)}</p>`:""}</div>
-      ${fallback?`<div class="row">${details("changes",`Inspect paused draft ${icon("pop")}`)}</div>`:""}
       <div class="row between bottom">
-      ${fallback ? button("fallback","Draft 2 passes per PR","button dark"):review}
+      ${review}
       ${button("earlier",`${icon("reset")}Back to 10:30`,"under")}</div>`;
   }
 
@@ -190,7 +221,8 @@ function diff(c) {
   const title=proposal?"Proposed four-run plan":paused?"Paused draft from 10:30":"What changed?";
   return `<div class="kicker">Simulated draft changes</div><h2 id="sheet-title">${title}</h2>
     <p>${esc(c.guard)}</p>
-    ${paused?`<p class="twist">These records use the original 800 high-risk PRs. With 1,000, the same route needs 5,400 calls. The draft stays paused.</p>`:""}
+    ${paused?`<p class="twist">These records use the original 800 high-risk PRs. With 1,000, the same route needs 5,400 calls. Both the replay and p95 are historical. The draft stays paused.</p>`:""}
+    ${c.id==="review" && state().late && !paused?`<p class="twist">Two passes use all 4,800 calls. Bug detection and p95 still need tests on the new mix.</p>`:""}
     ${proposal?`<p class="twist">${esc(proposal.summary)}</p>`:""}
     <div class="diff">${current.changes.map(([file,label,old,value])=>{
       const prior=before.changes.find(r=>r[0]===file)?.[3];
@@ -347,8 +379,16 @@ function render(mode="start") {
   const route=document.querySelector(".study-link");
   const matchingProject = !isThreads && (!isLimits || ["review","migration"].includes(c.id));
   route.href=route.getAttribute("href").split("#")[0]+(matchingProject?"#"+c.id:"");
-  if(mode==="start")return;
   const panel=document.querySelector(".lead");
+  // Keep both actions visible when someone opens the review directly on a phone.
+  if(panel.querySelector(".allocation"))document.fonts.ready.then(()=>{
+    if(!panel.isConnected)return;
+    const box=panel.getBoundingClientRect();
+    if(box.bottom>innerHeight-14 || box.top<0){
+      panel.scrollIntoView({block:box.height>innerHeight-30?"start":"nearest",behavior:"instant"});
+    }
+  });
+  if(mode==="start")return;
   const selected=byId("projects").querySelector('[aria-pressed="true"]');
   const focus=mode==="switch"?selected:panel;
   focus.focus({preventScroll:true});
@@ -407,7 +447,9 @@ document.addEventListener("click",event=>{
     }
     case "wait":s.key="wait";break;
     case "late":s.late=true;break;
-    case "earlier":s.late=false;s.revised=false;break;
+    case "earlier":s.late=false;s.revised=false;s.held=false;break;
+    case "hold":s.held=true;break;
+    case "reconsider":s.held=false;break;
     case "fallback":s.revised=true;break;
     case "forward":s.step=Math.min(s.step+1,3);break;
     case "start":s.step=0;break;
@@ -422,13 +464,21 @@ document.addEventListener("keydown",e=>{
   if(["a","1"].includes(e.key.toLowerCase()))choose("A");
   if(["b","2"].includes(e.key.toLowerCase()))choose("B");
 });
+function openAllocation() {
+  if(location.hash!=="#allocation" || document.body.dataset.page!=="demo")return false;
+  index=cases.findIndex(c=>c.id==="review");
+  progress[index]={...initial(project()),key:"B",late:true};
+  return true;
+}
 window.addEventListener("hashchange",()=>{
   if(location.hash==="#contact")return showDialog("contact");
   if(sheet.open)sheet.close();
+  if(openAllocation())return render("switch");
   const next=cases.findIndex(c=>c.id===location.hash.slice(1));
   if(next>=0 && next!==index){index=next;render("switch")}
 });
 function startSite() {
+  openAllocation();
   render();
   if(location.hash==="#contact")showDialog("contact");
 }

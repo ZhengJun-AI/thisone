@@ -6,7 +6,7 @@ import re
 import runpy
 from zipfile import ZipFile
 
-from limits import calls, edit_cost, examples, quiet_days
+from limits import calls, edit_cost, examples, quiet_days, review_shift
 
 import threads
 from replay import check, exercise_zip, materialize, simulate, start
@@ -62,6 +62,10 @@ def verify_pairs(archive):
             check(side["result"] in notes, "Missing result")
         print(f'{p["id"]:12} {a} to {b} · one changed number, one owner decision')
     check("$500.84" in pairs[0]["sides"][1]["example"], "Round up before offering a price")
+    sample = pairs[1]["sides"][1]
+    high, other = review_shift(sample["value"])["rows"]
+    check(f'{-high["delta"]:,} fewer' in sample["example"], "Missing high-risk cost")
+    check(f'{other["delta"]:,} more' in sample["example"], "Missing other PRs' gain")
 
 
 def verify_unchanged(review):
@@ -95,6 +99,28 @@ def verify_unchanged(review):
                 check(len(errors) == 1 and errors[0]["rule"] == i, "Missed change in " + name)
                 tested += 1
     print(f"Exact text check caught {tested} scripted changes across three starting states.")
+
+
+def verify_allocation(review):
+    """Check the current mix on both sides, including the case where net cost is flat."""
+    for risky in range(2_401):
+        change = review_shift(risky)
+        high, other = change["rows"]
+        check(high["count"] == risky and other["count"] == 2_400 - risky, "Group size")
+        check(high["delta"] == -2 * risky and other["delta"] == 2_400 - risky, "Wrong allocation")
+        check(change["before"] == calls(risky), "Stale workload")
+        check(change["after"] == change["cap"] == 4_800 and change["spare"] == 0, "Cap")
+        check(high["delta"] + other["delta"] == change["net"] == 4_800 - calls(risky), "Net")
+    flat = review_shift(800)
+    check(flat["net"] == 0 and flat["rows"][0]["delta"] == -1_600, "Flat cost can hide a shift")
+    event = review["change"]
+    check(event["allocation"] == review_shift(1_000), "Demo uses the wrong forecast")
+    states = review["states"]
+    check(states["B+"]["changes"] == states["B"]["changes"], "Changed a paused draft")
+    draft = {r[0]: r[3] for r in states["A+"]["changes"]}
+    check("Retest" in draft["ci/replay/expected.json"], "Old replay shown as current")
+    check("unknown" in draft["console/reviews/estimate.ts"], "Old p95 shown as current")
+    print("Checked all 2,401 risk mixes, both estimates and the paused plan.")
 
 
 def verify(cases):
@@ -134,6 +160,7 @@ def verify(cases):
         )
 
     verify_unchanged(review)
+    verify_allocation(review)
     check(2400 * 2 == 800 * 4 + 1600 == 4800, "Base capacity")
     check(1000 * 4 + 1400 - 4800 == 600 and 166 - 148 == 18, "Updated capacity")
     check(review["states"]["A+"]["status"] == "keep", "Uniform plan still fits")
@@ -152,6 +179,9 @@ def verify(cases):
         before, after = files(a), files(b)
         return {p for p in before if before[p] != after[p]}
 
+    check(changed(review, "A", "A+") == {"ci/replay/expected.json", "console/reviews/estimate.ts"},
+          "Only the replay and p95 need to change if A was already selected")
+    check(len(changed(review, "B+", "A+")) == 6, "Expected six revised drafts after agreement")
     for key, goal in (("A", "4 new seeds"), ("B", "2+1+1")):
         proposal = research["change"]["proposals"][key]
         revised = {r[0]: r[3] for r in research["states"][key + "+"]["changes"]}

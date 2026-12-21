@@ -5,7 +5,7 @@ import io
 import json
 import zipfile
 
-from limits import exercise_files
+from limits import exercise_files, review_shift
 from threads import exercise_files as thread_files
 
 HERE = Path(__file__).resolve().parent
@@ -48,11 +48,14 @@ def simulate(case, choice, later=False):
         if event["on"] in (choice, "*"):
             action = event["action"]
             proposal = event.get("proposals", {}).get(choice, {})
-            for path, text in proposal.get("patch", event.get("patch", [])):
-                check(path in {row[0] for row in case["drafts"]}, "Unknown target " + path)
-                files[path] = text
+            updates = proposal.get("patch", event.get("patch", []))
         else:
             action = "keep"
+            # The plan can still fit even if old estimates no longer describe it.
+            updates = event.get("otherPatch", [])
+        for path, text in updates:
+            check(path in {row[0] for row in case["drafts"]}, "Unknown target " + path)
+            files[path] = text
     for path, value in case["protected"]:
         check(files[path] == value, "Protected state changed at " + path)
     changes = []
@@ -101,6 +104,8 @@ def materialize():
         c["repos"] = len({p.split("/")[0] for p in start(c)})
         c["agents"] = len(log)
         c["prompt"] = task_text(c)
+        if c["id"] == "review":
+            c["change"]["allocation"] = review_shift(c["change"]["highRisk"])
         keys = [v["key"] for v in c["options"]]
         check(keys in ([], ["A", "B"]), "The demo supports zero or two choices.")
         check((not keys and c["best"] is None) or c["best"] in keys, "Bad recommendation")

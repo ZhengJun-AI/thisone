@@ -327,6 +327,19 @@ a.note { font-weight: 670; color: #18573b }
 .twist p + p { margin-top: 8px }
 .twist { padding: 16px 18px; margin: 19px 0; font-size: 15px; line-height: 1.5; background: #eff5e9; border-radius: 14px; color: #2a4e3c }
 .twist p { margin-top: 3px }
+.twist.allocation { margin: 14px 0 10px; padding: 9px 15px 11px; font-size: 14px }
+.allocation table { width: 100%; font-variant-numeric: tabular-nums; border-collapse: collapse }
+.allocation th, .allocation td { text-align: right; padding: 4px 0; font-weight: 570 }
+.allocation th:first-child { text-align: left }
+.allocation thead th { font-size: .88em; color: #4a6254 }
+.allocation tbody td:last-child { font-weight: 710 }
+.allocation tbody tr:first-child td:last-child { color: #92411b }
+.allocation tfoot > tr > * { border-top: 1px solid #c3d1c4; padding-top: 7px; font-weight: 720 }
+.allocation p { font-size: .92em; color: #3d5b47; margin: 0 }
+.old-replay { color: #405d50; font-size: 14px; line-height: 1.4; margin-bottom: 10px; text-wrap: pretty }
+.review-links { padding-top: 12px }
+.review-actions { margin-top: 12px; gap: 6px; flex-wrap: wrap }
+.review-actions .button { padding-inline: 16px }
 .visual { grid-template-columns: repeat(2,minmax(0,1fr)) }
 .visual .option { position: relative; align-items: flex-start; padding: 13px; display: block }
 .visual .option > .icon { display: none }
@@ -466,6 +479,8 @@ a.note { font-weight: 670; color: #18573b }
 }
 
 @media (max-width: 590px) {
+  .twist.allocation { font-size: 13px; padding: 7px 12px 9px }
+  .old-replay { font-size: 13.5px }
   .projects { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 3px; border-radius: 20px; padding: 4px }
   .projects button { padding-inline: 6px }
   .masthead nav > button[data-dialog=about] { display: none }
@@ -512,6 +527,9 @@ a.note { font-weight: 670; color: #18573b }
   .masthead .button .icon { display: none }
 }
 @media (max-width: 375px) {
+  .twist.allocation { font-size: 12px; padding-inline: 8px }
+  .review-links .icon { display: none }
+  .review-actions .button { padding-inline: 10px; font-size: 12px }
   .brand { font-size: 20px }
   .brand img { width: 28px; height: 28px }
   .masthead nav { gap: 7px; font-size: 12px }

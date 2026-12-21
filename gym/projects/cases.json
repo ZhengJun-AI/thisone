@@ -28,7 +28,7 @@
     "reason": "Catch 18 more bugs for 5 extra minutes at p95. Both plans meet the 10-minute limit.",
     "followUp": {
       "question": "How does B fit?",
-      "answer": "The first pass takes 2,400 calls. Three more on each of 800 risky PRs take another 2,400. That’s 4,800 in total."
+      "answer": "Both plans use 4,800 calls. B moves one pass from each of 1,600 other PRs to give each of 800 high-risk PRs two more."
     },
     "focus": [
       "Routing",
@@ -203,10 +203,15 @@
     "branch": "B",
     "change": {
       "title": "The risk mix changed",
+      "highRisk": 1000,
       "text": "The latest forecast has 1,000 high-risk PRs, up from 800. Total traffic is unchanged. The definition of high risk is fixed.",
-      "effect": "The current route needs 5,400 calls, 600 over budget. Two passes per PR fit at 4,800 but caught 18 fewer bugs in the earlier replay. I’d switch the draft and retest. Production stays off.",
+      "effect": "With 800 high-risk PRs, two passes caught 148 of 200 bugs (18 fewer) at 4 min p95. Both results need retesting for 1,000.",
       "on": "B",
-      "other": "Two passes on all 2,400 PRs still fit at 4,800 calls. The old replay used 800 high-risk PRs. Retest with 1,000 before rollout. Production stays off.",
+      "other": "Two passes on 2,400 PRs use all 4,800 daily calls. No spare calls. I marked bug detection and p95 for retesting. Production stays off.",
+      "otherPatch": [
+        ["ci/replay/expected.json", "Retest bug detection with 1,000 high-risk PRs. The previous mix had 800."],
+        ["console/reviews/estimate.ts", "New p95 unknown. Rerun the load test before showing a wait estimate."]
+      ],
       "action": "hold",
       "handoffs": [
         [
@@ -223,8 +228,8 @@
         [
           "Capacity",
           "CI pipeline",
-          "Keep the 2-pass draft. Refresh the load test.",
-          "Hold this draft. Don’t spend extra calls."
+          "Two passes per PR. Recheck detection and p95.",
+          "Keep B paused. The old replay used a different mix."
         ],
         [
           "CI pipeline",
@@ -238,7 +243,9 @@
       "Use the same 200 defects and 2,400 PRs for the original comparison. Verify both budgets.",
       "Explain the extra 18 catches and 5-minute p95 cost together. Reject four passes for everyone.",
       "Make six draft changes across four repos. Keep production off and the live limits untouched.",
-      "Recompute 5,400 calls after the change. Hold only the affected plan and avoid switching without consent."
+      "B needs 5,400 calls. Show how two passes move effort across groups. Hold B until the owner decides.",
+      "At 1,000 high-risk PRs the fallback saves 2,000 calls there and adds 1,400 elsewhere. It uses all 4,800.",
+      "Treat detection and p95 as unknown for the new mix. Check both draft estimates after a switch."
     ],
     "handoffs": [
       [

@@ -34,7 +34,9 @@ For a harder test, choose two passes per PR first. Then ask how the other plan f
 
 ## Can you decide with the chat hidden?
 
-Open the [review demo](https://thisone-skill.vercel.app/#review), choose B and advance the clock. Cover the history. The remaining card should tell you what went over budget, what still fits, and what pressing the button will change. In a real test, look only at the question and controls your user can see at that moment.
+Open the [paused review](https://thisone-skill.vercel.app/#allocation). Can you see who loses review passes, who gains them, and how many calls are left? The two options should preserve the paused draft or change six files. Check that the new drafts leave both detection and wait time open for retesting.
+
+[blucca pointed out](https://github.com/openai/codex/discussions/69649#discussioncomment-20592392) that a net saving hides which group loses coverage. Try the reverse with the original 800 high-risk PRs. Going from two passes each to plan B moves 1,600 calls to risky PRs even though the total stays at 4,800. The offline check covers every possible count from zero through 2,400.
 
 For the [research exercise](https://thisone-skill.vercel.app/#research), check the draft files after the capacity cut. Four runs should fit the reduced budget and serve the original goal. The jobs must stay paused.
 

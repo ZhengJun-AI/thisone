@@ -15,6 +15,24 @@ def calls(risky):
     return 4 * risky + (2_400 - risky)
 
 
+def review_shift(risky):
+    """Compare both plans on one forecast. Deltas are calls per day, moving from B to A."""
+    if type(risky) is not int or not 0 <= risky <= 2_400:
+        raise ValueError("Expected a count of high-risk PRs between 0 and 2,400")
+    rows = [
+        {"group": "high-risk", "count": risky, "before": 4, "after": 2},
+        {"group": "other", "count": 2_400 - risky, "before": 1, "after": 2},
+    ]
+    for row in rows:
+        row["delta"] = row["count"] * (row["after"] - row["before"])
+    before = sum(row["count"] * row["before"] for row in rows)
+    after = sum(row["count"] * row["after"] for row in rows)
+    return {
+        "rows": rows, "before": before, "after": after,
+        "net": after - before, "cap": 4_800, "spare": 4_800 - after,
+    }
+
+
 def quiet_days(requests):
     return 0 if requests else 14
 
@@ -91,8 +109,10 @@ def examples():
                 "ask": calls(801) > 4_800,
                 "result": f"{calls(801):,} calls · three over",
                 "example": (
-                    "Switch to two passes on every PR or defer? I’d switch. That covers all "
-                    "2,400 PRs today in 4,800 calls. Production is off."
+                    "Draft two passes per PR or defer? I’d draft two for full coverage today. "
+                    "The 801 high-risk PRs drop from four passes to two (1,602 fewer calls). "
+                    "The other 1,599 go from one to two (1,599 more). That saves three calls "
+                    "and uses all 4,800. Production stays off."
                 ),
             },
         ],

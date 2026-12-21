@@ -17,7 +17,14 @@ Imagine your team is rolling out an AI code reviewer. Eight questions arrive abo
 
 You pick **B**. Six drafts change across routing, CI, the console and documentation. Production stays off.
 
-Half an hour later, the forecast shifts from 800 high-risk PRs to 1,000. Plan B now needs 5,400 calls. The lead flags the 600-call overrun, holds that plan and shows the fallback. Nobody has to reconstruct the decision from chat history.
+Half an hour later, the forecast shifts from 800 high-risk PRs to 1,000. B now needs 5,400 calls. [See the decision with the chat hidden](https://thisone-skill.vercel.app/#allocation).
+
+| Two passes per PR instead of B | Passes each | Daily change |
+| --- | --- | ---: |
+| 1,000 high-risk PRs | 4 → 2 | −2,000 calls |
+| 1,400 other PRs | 1 → 2 | +1,400 calls |
+
+That saves 600 calls and leaves none to spare. Both replay scores and wait times came from the old workload. Keep B paused or revise the six drafts and retest. Production stays off either way.
 
 This is an illustrative scenario. The skill needs a host that can read the relevant reports and update the drafts. It does not connect your accounts or start other agents.
 
@@ -35,7 +42,7 @@ Stop at the first level that works.
 
 ## Install
 
-[v0.2.4](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.4) adds an [exact text check](thisone/references/continuity.md#optional-local-check-for-exact-wording). If you picked A and then asked about B, did your draft stay on A?
+[v0.3.0](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.3.0) shows who gains and who loses when a plan changes. [See what prompted the change](https://github.com/openai/codex/discussions/69649#discussioncomment-20592392).
 
 Choose one installer. For the [skills CLI](https://www.skills.sh/zhengjun-ai/thisone/thisone), run this in your project.
 
@@ -49,11 +56,11 @@ npx skills add ZhengJun-AI/thisone --skill thisone
 Run these in a Git repository with a version of `gh` that supports `gh skill`. Review the preview before installing.
 
 ```sh
-gh skill preview ZhengJun-AI/thisone thisone@v0.2.4
-gh skill install ZhengJun-AI/thisone thisone --pin v0.2.4 --agent github-copilot --scope project
+gh skill preview ZhengJun-AI/thisone thisone@v0.3.0
+gh skill install ZhengJun-AI/thisone thisone --pin v0.3.0 --agent github-copilot --scope project
 ```
 
-The pin keeps this project on v0.2.4. We checked project installation with GitHub CLI 2.108.0. We have no Copilot model results.
+The pin keeps this project on v0.3.0. We checked project installation with GitHub CLI 2.108.0. We have no Copilot model results.
 
 </details>
 
