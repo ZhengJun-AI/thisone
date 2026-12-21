@@ -54,6 +54,8 @@ Apply my choice to the affected drafts. Leave production alone.
 
 ## The Gym Test
 
+**[Two chats, one exception](https://thisone-skill.vercel.app/threads.html)**. Can your planner pick up a new project rule without carrying a one-off exception into the next build? Try three prompts and check the files in your browser.
+
 **[Three one-number tests](https://thisone-skill.vercel.app/limits.html)** change a single input. The same agent should keep going in one case and bring you a concrete choice in the other. Paste the prompts into separate fresh chats.
 
 **[Four multi-agent scenarios](gym/projects/README.md)** replay fictional handoffs, including a GPU scheduling conflict, a design choice across clients and an API retirement that needs no human answer. Try them with your own assistant. [Download the exercise ZIP](https://thisone-skill.vercel.app/project-gym.zip) or [build the demo locally](site/README.md).

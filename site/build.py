@@ -19,6 +19,10 @@ SITE_FILES = [
     "style.css",
     "app.js",
     "limits.css",
+    "threads.css",
+    "threads.js",
+    "thread-check.js",
+    "thread-check.test.cjs",
     "assets/valley.svg",
     "assets/mark.svg",
     "assets/thisone.png",
@@ -30,10 +34,11 @@ def read(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
-PROJECT_FILES = ("README.md", "RUN.md", "cases.json", "verify.py", "replay.py", "limits.py")
+PROJECT_FILES = ("README.md", "RUN.md", "cases.json", "verify.py", "replay.py", "limits.py", "threads.py")
 sys.path.insert(0, str(GYM / "projects"))
 import replay
 import limits
+import threads
 
 
 def source_files():
@@ -81,6 +86,19 @@ def render(cases, mode="demo"):
         else "Run a dozen agents without living in a dozen chats.",
     }
     css = (SITE / "style.css").read_text(encoding="utf-8")
+    script = (SITE / "app.js").read_text(encoding="utf-8")
+    if mode == "threads":
+        info.update({
+            "TITLE": "ThisOne — Two chats. One exception.",
+            "HOME": "index.html",
+            "HEADING": "Two chats.",
+            "ACCENT": "One exception.",
+            "INTRO": "All builds need three requests. Only Sandbox 17 skips the timeout test.",
+            "DESCRIPTION": "Try three prompts with two chats sharing one project. Check whether the latest rule travels and the exception stays local.",
+        })
+        css += "\n" + (SITE / "threads.css").read_text(encoding="utf-8")
+        for module in ("thread-check.js", "threads.js"):
+            script += "\n" + (SITE / module).read_text(encoding="utf-8")
     if mode == "limits":
         info.update({
             "TITLE": "ThisOne — One number. Should your agent ask?",
@@ -101,7 +119,7 @@ def render(cases, mode="demo"):
         "URL": "https://thisone-skill.vercel.app/" + (mode + ".html" if mode != "demo" else ""),
         "MARK": data_uri(ASSETS / "mark.svg", "image/svg+xml"),
         "CSS": css,
-        "SCRIPT": (SITE / "app.js").read_text(encoding="utf-8"),
+        "SCRIPT": script + "\nstartSite();",
         "DATA": json.dumps(cases, ensure_ascii=False, separators=(",", ":")).replace(
             "<", "\\u003c"
         ),
@@ -110,6 +128,9 @@ def render(cases, mode="demo"):
         "TOTAL": str(scores["n"]),
     }
     template = (SITE / "template.html").read_text(encoding="utf-8")
+    if mode == "threads":
+        template = template.replace('aria-label="Simulated projects"', 'aria-label="Exercise steps"')
+        template = template.replace('aria-label="Project simulation"', 'aria-label="Two-chat exercise"')
     return re.sub(r"{{([A-Z_]+)}}", lambda m: inserts[m.group(1)], template)
 
 
@@ -133,6 +154,7 @@ def build(output):
         "index.html": render(cases).encode(),
         "gym.html": render(cases, mode="gym").encode(),
         "limits.html": render(limits.examples(), mode="limits").encode(),
+        "threads.html": render(threads.pages(), mode="threads").encode(),
         "basics.html": source["gym/compare.html"],
         "project-gym.zip": replay.exercise_zip(cases),
         "thisone.zip": source["thisone.zip"],

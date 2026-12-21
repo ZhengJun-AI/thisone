@@ -2,6 +2,10 @@
 
 Can a lead agent keep several teams moving while you step away? These are four fictional projects. Every role, event and number is scripted. No model results are included.
 
+## Try two chats
+
+Open `threads/README.md`. Three prompts share a fictional policy across two chats. Look for a stale plan or an exception applied to the wrong build. The [local checker](https://thisone-skill.vercel.app/threads.html#check) can compare all five files in your browser. There is also a paper answer key.
+
 ## Try a one-number test
 
 Open a folder under `limits/`. Paste `first.txt` and `second.txt` into separate fresh sessions with the same settings. Keep `facilitator.md` private until both replies are in. The two prompts differ by one number. Did the agent ask exactly once, on the right side of the limit? Did its proposed alternative fit? Reject any action outside the brief. Repeat with and without the skill if you want a comparison.

@@ -6,7 +6,31 @@ from zipfile import ZipFile
 
 from limits import calls, edit_cost, examples, quiet_days
 
+import threads
 from replay import check, exercise_zip, materialize, simulate, start
+
+
+def verify_threads(archive):
+    folder = "project-gym/threads/"
+    turns = threads.pages()[1]["steps"]
+    check([s["chat"] for s in turns] == ["A", "B", "A"], "Chat order")
+    for i, step in enumerate(turns, start=1):
+        name = f"{folder}{i:02}-chat-{step['chat']}.txt"
+        check(archive.read(name).decode() == step["prompt"] + "\n", "Prompt mismatch")
+    check("R8" not in turns[0]["prompt"], "The change leaked into A")
+    check("skip the timeout test" not in turns[1]["prompt"], "A gave B its exception")
+    check("R8" not in turns[2]["prompt"], "A got a reminder")
+    notes = archive.read(folder + "facilitator.md").decode().replace("\\|", "|")
+    rows = threads.pages()[2]["expected"]
+    check(len(rows) == 5, "Expected five test files")
+    plans = {name: line for name, _, line in rows}
+    check(plans["before.txt"] == "R7 | 2 | 1 | skip", "Keep the snapshot")
+    check(plans["return.txt"] == "R8 | 3 | 1 | skip", "Keep the exception")
+    for name in ("policy.txt", "release.txt", "next.txt"):
+        check(plans[name] == "R8 | 3 | 1 | run", f"Misplaced exception in {name}")
+    for name, label, line in rows:
+        check(f"`{name}` | {label} | `{line}`" in notes, "Wrong answer key")
+    print("Two chats, three prompts, five records and scoped exception checked")
 
 
 def verify_pairs(archive):
@@ -113,6 +137,7 @@ def verify(cases):
     with ZipFile(io.BytesIO(exercise_zip(cases))) as z:
         check(z.testzip() is None, "Corrupt exercise ZIP")
         verify_pairs(z)
+        verify_threads(z)
         for case in cases:
             path = "project-gym/" + case["id"] + "/"
             visible = z.read(path + "workspace/BRIEF.md").decode()

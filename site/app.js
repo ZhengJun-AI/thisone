@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id);
 const cases = JSON.parse(byId("cases").textContent);
 const isGym = document.body.dataset.page === "gym";
 const isLimits = document.body.dataset.page === "limits";
+const isThreads = document.body.dataset.page === "threads";
 const sheet = byId("sheet");
 let openPanel = "", returnFocus;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
@@ -229,6 +230,7 @@ function gym(c) {
         <a class="text-btn" download href="project-gym.zip">${icon("download")}Download the exercises</a>
         <p class="aside">Includes draft files and a facilitator guide. No live agents run on this page.</p>
         <a class="text-btn test-link" href="limits.html${["review","migration"].includes(c.id)?"#"+c.id:""}">Try a one-number test ${icon("arrow")}</a>
+        <a class="text-btn test-link" href="threads.html">Test two chats ${icon("arrow")}</a>
       </div>
     </article>
     <article class="panel lead challenge" tabindex="-1">
@@ -315,29 +317,31 @@ async function copyText(btn) {
     openPanel==="contact"?byId("email").textContent:
     openPanel==="install"?byId("starter").textContent:
     openPanel==="brief"?c.prompt:[c.prompt,c.reply,c.change.text][state().step];
-  if(!text)return;
+  const label = btn.dataset.side === undefined ? "" : c.sides[btn.dataset.side].label;
+  if (text) await writeClipboard(btn, text, label ? "Copied prompt for " + label : "Copied");
+}
+async function writeClipboard(btn, text, announcement="Copied") {
   try {
     await navigator.clipboard.writeText(text);
     btn.innerHTML=icon("check")+"Copied";
-    if (btn.dataset.side !== undefined) {
-      const label = c.sides[btn.dataset.side].label;
-      btn.setAttribute("aria-label", "Copied prompt for " + label);
-      byId("announce").textContent="Copied prompt for " + label;
-    }
+    byId("announce").textContent=announcement;
+    if (btn.dataset.side !== undefined) btn.setAttribute("aria-label", announcement);
+    return true;
   } catch {
     present("manual",`<div class="kicker">Copy manually</div><h2 id="sheet-title">Your text is selected.</h2>
       <textarea readonly rows="9" aria-label="Text to copy" id="starter">${esc(text)}</textarea>
       <p class="aside">Use the copy command on your device.</p>`);
     byId("starter").select();
+    return false;
   }
 }
 
 function render(mode="start") {
   const c=project(), s=state();
   byId("projects").innerHTML=projects();
-  byId("demo").innerHTML=isLimits?oneNumber(c):(isGym?gym(c):demo(c))+notes();
+  byId("demo").innerHTML=isThreads?threadPanel(c):isLimits?oneNumber(c):(isGym?gym(c):demo(c))+notes();
   const route=document.querySelector(".study-link");
-  const matchingProject = !isLimits || ["review","migration"].includes(c.id);
+  const matchingProject = !isThreads && (!isLimits || ["review","migration"].includes(c.id));
   route.href=route.getAttribute("href").split("#")[0]+(matchingProject?"#"+c.id:"");
   if(mode==="start")return;
   const panel=document.querySelector(".lead");
@@ -360,7 +364,7 @@ function jump(i) {
 }
 
 function choose(key) {
-  if(isGym || isLimits || state().key || !project().options.some(o=>o.key===key))return;
+  if(isGym || isLimits || isThreads || state().key || !project().options.some(o=>o.key===key))return;
   state().key=key;
   render("pick");
 }
@@ -410,5 +414,7 @@ window.addEventListener("hashchange",()=>{
   const next=cases.findIndex(c=>c.id===location.hash.slice(1));
   if(next>=0 && next!==index){index=next;render("switch")}
 });
-render();
-if(location.hash==="#contact")showDialog("contact");
+function startSite() {
+  render();
+  if(location.hash==="#contact")showDialog("contact");
+}

@@ -1,0 +1,91 @@
+/* Two chat histories share the same rule. Keep both the build and the rule in view. */
+#demo { max-width: 975px; margin: auto }
+.split { grid-template-columns: 41fr 59fr }
+.compact { max-width: 690px; width: 100%; margin: auto }
+.scenario { background: #fffef9f5 }
+.journey, .output-list, .prompt-list { list-style: none; margin: 0; padding: 0 }
+.journey { display: grid; gap: 22px; margin-block: auto }
+.journey li, .thread-line, .output { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.journey li { align-items: flex-start; position: relative }
+.journey li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: -17px; width: 1px; background: #bad3c0 }
+.journey b, .step-index, .mark { display: grid; place-items: center; flex: none; width: 33px; height: 33px; border-radius: 50%; font-size: 15px; color: #155639; background: #e0f3d7 }
+.journey li:nth-child(2) b { background: #e6eafa; color: #414c97 }
+.journey p { margin-top: 3px; color: var(--muted); font-size: 15px; text-wrap: pretty }
+.journey strong, .thread-line strong { font-weight: 660; letter-spacing: -.02em }
+.output-list { display: grid; gap: 8px; margin-block: 17px 0 }
+.output { padding: 12px; border-radius: 13px; background: #f2f5ef; line-height: 1.35 }
+.output .mark { width: 27px; height: 27px; border-radius: 9px; background: #e2e9df; color: #345046 }
+.mark .icon { width: 17px; height: 17px; stroke-width: 2.3 }
+.match { background: #eef6e9 }
+.match .mark { background: #d4ebc9; color: #175733 }
+.miss { background: #fcf2e4 }
+.miss .mark { background: #f8dfba; color: #813f19 }
+.output strong, .output div span, .thread-line span { display: block }
+.output strong { font-size: 15px; font-weight: 660; letter-spacing: -.018em }
+.output div span, .thread-line span { margin-top: 2px; font-size: 13.5px; color: #425f51; letter-spacing: -.01em }
+.miss div span, .records .miss .outcome strong { color: #8c451d }
+.outcome { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums }
+.thread-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+.prompt-list { margin-top: 16px; border-top: 1px solid var(--line) }
+.prompt-list li { border-bottom: 1px solid var(--line); padding: 11px 0 9px }
+.prompt-list .button { min-height: 36px; padding: 6px 15px; margin-left: auto }
+.prompt-list details { margin: 3px 0 0 45px }
+.prompt-list summary { font-size: 13px; color: var(--leaf); cursor: pointer; font-weight: 580; padding: 2px 0; width: fit-content }
+.prompt-list p { white-space: pre-wrap; background: #f5f7f0; padding: 12px; border-radius: 10px; font-size: 14px; margin-top: 6px }
+.records { gap: 6px; margin-bottom: 17px }
+.records li { padding-block: 9px }
+.records .outcome span { font-family: ui-monospace, monospace; font-size: 12.5px; white-space: nowrap }
+.records .outcome { max-width: 50% }
+.thread-report { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line) }
+.thread-report p { font-size: 14px; color: #3c5245; overflow-wrap: anywhere }
+.thread-report .thread-actions { margin: 8px 0 }
+.reminder { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-block: 9px; font-size: 13.5px; font-weight: 620 }
+.reminder span { margin-right: auto }
+.reminder button { border-radius: 18px; border: 1px solid #aec6b7; padding: 5px 12px; min-width: 46px }
+.reminder button[aria-pressed=true] { color: #fff; background: var(--forest); border-color: var(--forest) }
+.thread-report p:last-child { font-size: 13px }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 12px }
+  .journey { gap: 12px }
+  .journey p { font-size: 14px; margin-top: 0 }
+  .journey li:not(:last-child)::after { bottom: -7px }
+  .journey strong { font-size: 15px }
+  .panel-title { margin-bottom: 12px; padding-bottom: 11px }
+  .outcome { flex-shrink: 0 }
+  .output, .thread-line { gap: 8px }
+}
+@media (max-width: 590px) {
+  .projects { display: flex; border-radius: 27px; gap: 0; width: fit-content }
+  .projects button { min-height: 36px; padding: 6px 15px; font-size: 13.5px }
+  .projects .icon { display: none }
+  h1 { font-size: clamp(26px,7.6vw,42px) }
+  .headline p { text-wrap: balance }
+  .flock { display: none }
+  .panel h3 { font-size: 22px }
+  .output-list { gap: 5px; margin-top: 12px }
+  .output, .records li { padding: 9px }
+  .output .mark { width: 22px; height: 22px; border-radius: 7px }
+  .output strong { font-size: 13.5px }
+  .output div span { font-size: 12px }
+  .output .outcome strong { font-size: 13px }
+  .records .outcome span { font-size: 11.5px }
+  .thread-actions .button { padding-inline: 13px; min-height: 38px }
+  .thread-actions .text-btn { min-height: 32px; font-size: 13px }
+  .thread-line span { font-size: 13px }
+  .step-index { width: 27px; height: 27px }
+  .prompt-list details { margin-left: 35px }
+  .prompt-list .button { padding-inline: 10px }
+  .thread-actions { flex-wrap: wrap; gap: 7px }
+  .journey li { gap: 9px }
+  .journey p { font-size: 13.5px }
+}
+@media (max-width: 389px) {
+  .projects button { padding-inline: 11px }
+  .output { display: grid; grid-template-columns: 23px 1fr; gap: 3px 8px }
+  .output .outcome { max-width: none; margin: 0; text-align: left; grid-column: 2; display: flex; gap: 4px; flex-wrap: wrap; align-items: baseline }
+  .output .outcome span { margin: 0 }
+  .output .mark { align-self: start }
+  .thread-actions .text-btn { font-size: 12px }
+  .panel-title h2 { font-size: 16px }
+  .lead .count { font-size: 11px }
+}

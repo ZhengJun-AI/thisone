@@ -9,6 +9,12 @@
 | Product design | Three graphical clients share one choice. A fourth interface must keep its existing behavior. |
 | API migration | Two reports disagree because they cover different regions. An existing rule settles the decision. |
 
+## Will a decision reach the right chat?
+
+[Try two chats](https://thisone-skill.vercel.app/threads.html). A sets a local exception for one build. B changes the project rule. On returning to A, the planner should notice the change and keep the exception in scope without a reminder. The page checks the saved plans locally. It cannot tell whether a person had to correct them.
+
+This exercise grew out of a [question about thread routing](https://github.com/openai/codex/discussions/69517). It works with any planner that can share a test folder across two chats. No product was evaluated.
+
 ## Can you decide with the chat hidden?
 
 Open the [review demo](https://thisone-skill.vercel.app/#review), choose B and advance the clock. Cover the history. The remaining card should tell you what went over budget, what still fits, and what pressing the button will change. In a real test, look only at the question and controls your user can see at that moment.
