@@ -26,6 +26,10 @@
     ],
     "best": "B",
     "reason": "Catch 18 more bugs for 5 extra minutes at p95. Both plans meet the 10-minute limit.",
+    "followUp": {
+      "question": "How does B fit?",
+      "answer": "The first pass takes 2,400 calls. Three more on each of 800 risky PRs take another 2,400. That’s 4,800 in total."
+    },
     "focus": [
       "Routing",
       "Evaluation",
@@ -290,6 +294,10 @@
     ],
     "best": "A",
     "reason": "The gain is smaller than the 2.3-point spread across prior seeds. Check that it holds before claiming it generalizes.",
+    "followUp": {
+      "question": "Why not both?",
+      "answer": "Each plan needs six runs. Together they need 768 GPU-hours. Only 384 are available tonight."
+    },
     "focus": [
       "Training",
       "Audit",
@@ -587,6 +595,10 @@
     ],
     "best": "B",
     "reason": "For 18 files, show where the risk is. Keep the exact diff a click away.",
+    "followUp": {
+      "question": "Where’s the diff?",
+      "answer": "In B, one click reveals the retry limit changing from 2 to 4. A shows it immediately. The terminal keeps the plain patch."
+    },
     "focus": [
       "Web",
       "Desktop",

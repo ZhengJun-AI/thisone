@@ -301,6 +301,14 @@ textarea#starter {
 }
 .option:active { background: #dfefdc; border-color: var(--leaf) }
 .reason { display: flex; gap: 8px; font-size: 14.5px; letter-spacing: -.02em; color: #304d3d; line-height: 1.42; text-wrap: pretty }
+.follow-up { flex-wrap: wrap; gap: 4px 10px }
+.follow-up button { min-height: 28px }
+.follow-up [aria-expanded] .icon { transform: rotate(90deg) }
+.follow-up [aria-expanded="true"] .icon { transform: rotate(-90deg) }
+.decision #answer {
+  margin-top: 8px; padding: 11px 14px; border-radius: 12px; background: #eff5eb;
+  font-size: 14px; line-height: 1.45; color: #274b3a; text-wrap: pretty;
+}
 .reason strong { font-weight: 700; color: #185a3d }
 .reason .icon { margin-top: 1px; color: #23764c; fill: #dcf6af; stroke-width: 1.7; width: 19px; height: 19px }
 .notes {
@@ -508,7 +516,8 @@ a.note { font-weight: 670; color: #18573b }
   .brand img { width: 28px; height: 28px }
   .masthead nav { gap: 7px; font-size: 12px }
   .masthead .button { padding: 7px 10px; font-size: 12px; min-height: 35px }
-  .foot-right .icon, footer a .icon, .option .icon { display: none }
+  .follow-up { column-gap: 6px }
+  .follow-up [data-dialog=evidence] .icon, .foot-right .icon, footer a .icon, .option .icon { display: none }
   .headline p { font-size: 14px }
   .panel { --x: 13px }
   .count { font-size: 11px; padding-inline: 8px }

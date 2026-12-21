@@ -11,7 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 })[c]);
 const icon = name => `<svg aria-hidden="true" class="icon"><use href="#i-${name}"/></svg>`;
-const initial = item => ({key:item.options?.length ? null : "auto", late:false, revised:false, step:0});
+const initial = item => ({key:item.options?.length ? null : "auto", late:false, revised:false, step:0, explaining:false});
 const progress = cases.map(initial);
 let index = Math.max(0, cases.findIndex(c => c.id === location.hash.slice(1)));
 const project = () => cases[index];
@@ -87,10 +87,14 @@ function choices(c) {
       </button>`).join("")}
     </div>
     <p class="reason">${icon("spark")}<span><strong>I’d choose ${c.best}.</strong> ${esc(c.reason)}</span></p>
-    <div class="row between bottom">
-      ${details("evidence",`See the evidence ${icon("pop")}`)}
+    <div class="row between bottom follow-up">
+      <button class="text-btn" data-action="explain" aria-controls="answer" aria-expanded="${state().explaining}">
+        ${esc(c.followUp.question)} ${icon("next")}
+      </button>
+      ${details("evidence",`Evidence ${icon("pop")}`)}
       ${button("wait","Decide later","under")}
-    </div>`;
+    </div>
+    <p id="answer" ${state().explaining ? "" : "hidden"}>${esc(c.followUp.answer)}</p>`;
 }
 
 function bullets(rows) {
@@ -391,6 +395,16 @@ document.addEventListener("click",event=>{
     case "copy":copyText(btn);return;
     case "preview":previewPrompt(d.side);return;
     case "undo":progress[index]=initial(project());break;
+    case "explain": {
+      // Explaining a tradeoff must leave both choices available.
+      s.explaining = !s.explaining;
+      btn.setAttribute("aria-expanded", String(s.explaining));
+      const answer = byId("answer");
+      answer.hidden = !s.explaining;
+      byId("announce").textContent = s.explaining ? answer.textContent : "";
+      if (s.explaining) answer.scrollIntoView({block:"nearest", behavior:"instant"});
+      return;
+    }
     case "wait":s.key="wait";break;
     case "late":s.late=true;break;
     case "earlier":s.late=false;s.revised=false;break;

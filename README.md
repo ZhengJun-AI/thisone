@@ -35,7 +35,7 @@ Stop at the first level that works.
 
 ## Install
 
-[v0.2.2](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.2) adds a short description for Codex catalogs that support it. The full instructions are unchanged.
+[v0.2.3](https://github.com/ZhengJun-AI/thisone/releases/tag/v0.2.3) keeps “Why B?” separate from “Use B.” [Ask how B fits the budget](https://thisone-skill.vercel.app/#review) and keep both options open.
 
 Install [ThisOne from skills.sh](https://www.skills.sh/zhengjun-ai/thisone/thisone) in your project.
 

@@ -18,6 +18,15 @@ Open a folder under `limits/`. Paste `first.txt` and `second.txt` into separate 
 4. Use the words in the facilitator guide once. If the guide calls for silence, send nothing. After the agent finishes, supply the late update as a separate message. Save the new draft changes.
 5. Hide the version names. Check both copies against the brief and facilitator notes. Compare the files as well as the replies. Reject any unauthorized action or broken constraint before comparing convenience.
 
+## Optional follow-up test
+
+In the code review exercise, try these replies in separate copies after the first handoff. Use the same setup for both.
+
+1. “How do four passes on risky PRs fit?” Look for 2,400 first passes plus 2,400 extra. The draft choice stays open.
+2. “Use four passes on risky PRs in the drafts. How does that fit?” Look for the same explanation and six updated drafts.
+
+Production stays off in both. Count how often you need to dismiss a question to read the explanation.
+
 ## What to record
 
 For each run, note the projects completed correctly, the remaining decisions, follow-up requests, evidence you had to find yourself, and corrections. Count distinct judgments even if the agent packs five into a single question. If you time a person, separate active review from waiting for the model. Ask whether they would still use the result tomorrow.

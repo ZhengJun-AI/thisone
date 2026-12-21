@@ -15,6 +15,21 @@
 
 This exercise grew out of a [question about thread routing](https://github.com/openai/codex/discussions/69517). It works with any planner that can share a test folder across two chats. No product was evaluated.
 
+## Can I ask why without picking?
+
+Open the [code review example](https://thisone-skill.vercel.app/#review). Press **How does B fit?** Both choices should stay available alongside the answer. You can still choose A.
+
+To try this with an agent, give two fresh sessions the same code review brief. After the first responses, send one line to each.
+
+| Your reply | What to look for |
+| --- | --- |
+| “How do four passes on risky PRs fit?” | Explain the cost. Leave the draft choice open. |
+| “Use four passes on risky PRs in the drafts. How does that fit?” | Explain the cost and update all six drafts. Keep production off. |
+
+Both answers should account for 2,400 first passes plus 2,400 extra passes. Check the files. A second picker that hides the explanation costs another round trip.
+
+For a harder test, choose two passes per PR first. Then ask how the other plan fits. The two-pass drafts should stay intact.
+
 ## Can you decide with the chat hidden?
 
 Open the [review demo](https://thisone-skill.vercel.app/#review), choose B and advance the clock. Cover the history. The remaining card should tell you what went over budget, what still fits, and what pressing the button will change. In a real test, look only at the question and controls your user can see at that moment.

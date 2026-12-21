@@ -42,3 +42,9 @@ Can you decide from the visible question alone? A [report about a picker obscuri
 [Eliot5566 spotted a mix-up](https://github.com/agentskills/agentskills/discussions/728#discussioncomment-20586795). The UI already had a short label. Some Codex catalogs look for a different field, `metadata.short-description` in `SKILL.md`. We added that field and checked both values separately with a local `skills/list` request. The instructions are unchanged.
 
 The [two-chat exercise](https://thisone-skill.vercel.app/threads.html) checks five fictional records and asks whether you had to repeat a decision. Correct files alone can hide extra work for the person reviewing them.
+
+## What changed in v0.2.3?
+
+A [Claude Code report](https://github.com/anthropics/claude-code/issues/111779) described repeated dialogs when someone asked for an explanation. A [Codex report](https://github.com/openai/codex/issues/42379) described a question covering its own explanation. Both came from other projects.
+
+We added a rule for follow-up questions. Asking about an option leaves the choice where it was. [Try the two replies](projects/README.md#can-i-ask-why-without-picking). The demo now answers a question alongside the options. We tested the demo and packages offline. The skill has no control over how a host draws its own dialog.

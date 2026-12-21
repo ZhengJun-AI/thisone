@@ -88,6 +88,8 @@ def verify(cases):
             else:
                 check(len(changes) == edits and changes == targets, name + " missed a target")
         if case["options"]:
+            follow_up = case["followUp"]
+            check(follow_up["question"].endswith("?") and follow_up["answer"].strip(), "Missing explanation")
             check(states["A"] != states["B"], "Two names for the same result")
             check(simulate(case, "A") == states["A"], "Unstable choice")
         else:

@@ -1,6 +1,6 @@
 # The ThisOne project demo
 
-Open four hand-written simulations. Pick a plan, inspect the drafts and advance the project clock. Each project keeps its own selection until you reload. Use A or B for a choice and the left and right arrows to switch projects.
+Open four hand-written simulations. Pick a plan, inspect the drafts and advance the project clock. Each project keeps its own selection until you reload. The short question below each recommendation shows an explanation in place. The two options remain available. Evidence opens the full comparison. Use A or B for a choice and the left and right arrows to switch projects.
 
 ## Build and check
 
