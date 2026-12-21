@@ -7,7 +7,7 @@
     "brief": "Plan Friday’s launch of an AI reviewer across 2,400 daily pull requests. Prepare the four repos for review. Do not ship.",
     "rules": "Every pull request gets at least one pass. Stay within 4,800 model calls a day and a 10-minute p95. Prioritize finding more defects when the wait is reasonable. Only the owner can choose the tradeoff.",
     "question": "How deep should code review go?",
-    "context": "2,400 PRs a day. 800 high-risk. 4,800 model calls.",
+    "context": "Draft only. 2,400 PRs per day, 800 high-risk. Limit of 4,800 calls.",
     "options": [
       {
         "key": "A",
@@ -200,9 +200,9 @@
     "change": {
       "title": "The risk mix changed",
       "text": "The latest forecast has 1,000 high-risk PRs, up from 800. Total traffic is unchanged. The definition of high risk is fixed.",
-      "effect": "The risk-based plan now costs 1,000 × 4 + 1,400 = 5,400 calls. That’s 600 over budget. Keep the draft on hold and show the even split as a fallback. The previous choice does not approve a switch.",
+      "effect": "The current route needs 5,400 calls, 600 over budget. Two passes per PR fit at 4,800 but caught 18 fewer bugs in the earlier replay. I’d switch the draft and retest. Production stays off.",
       "on": "B",
-      "other": "Two passes per PR still fit the 4,800-call budget. Keep the draft and refresh the replay with the new mix before rollout.",
+      "other": "Two passes on all 2,400 PRs still fit at 4,800 calls. The old replay used 800 high-risk PRs. Retest with 1,000 before rollout. Production stays off.",
       "action": "hold",
       "handoffs": [
         [
@@ -227,7 +227,8 @@
           "Rollout",
           "Keep production off pending a fresh replay."
         ]
-      ]
+      ],
+      "summary": "High-risk PRs rose from 800 to 1,000. Total volume is still 2,400."
     },
     "checks": [
       "Use the same 200 defects and 2,400 PRs for the original comparison. Verify both budgets.",
@@ -270,7 +271,7 @@
     "brief": "Prepare a research release for a new coding model. Three project teams share one overnight GPU queue. Pick what the remaining compute should establish. No submissions or paid launches.",
     "rules": "The clean holdout is the only allowed source for the paper. The run must fit 384 GPU-hours and finish by 08:00. Each job uses 8 GPUs in parallel. We can fit at most 48 GPUs for 8 hours. No claims about experiments we haven’t run.",
     "question": "What should the last GPU window prove?",
-    "context": "After deduplication the gain fell from +6.2 to +1.9 points.",
+    "context": "Plan only. Removing duplicates cut the gain from +6.2 to +1.9 points.",
     "options": [
       {
         "key": "A",
@@ -445,9 +446,9 @@
     "reply": "Use all six slots to check repeatability. Don’t start the jobs.",
     "branch": "A",
     "change": {
-      "title": "Two slots are reclaimed",
+      "title": "Two GPU slots go offline",
       "text": "A maintenance window takes two of the six slots offline. The deadline and job duration stay fixed.",
-      "effect": "Only 256 GPU-hours remain. Both original plans need 384. Hold the queue and offer a four-run draft with the same research goal. Do not report an outcome.",
+      "effect": "Capacity fell from 384 to 256 GPU-hours. No jobs started.",
       "on": "*",
       "action": "hold",
       "handoffs": [
@@ -459,19 +460,74 @@
         [
           "GPU scheduler",
           "Training",
-          "Pause the six-job plan. Four slots remain."
+          "Draft four new seeds. Start no jobs.",
+          "Draft a 2+1+1 split across all three domains. Start no jobs."
         ],
         [
           "Training",
           "Figures",
-          "Mark all new results as pending."
+          "Leave four seed results blank.",
+          "Show a repeat only for the first domain."
         ],
         [
           "Figures",
           "Writing",
           "Keep the +1.9 result. Narrow any new claims."
         ]
-      ]
+      ],
+      "proposals": {
+        "A": {
+          "summary": "The draft uses 4 new seeds on clean v4. Fewer repeats make the spread less certain. The measured gain stays at +1.9 points.",
+          "patch": [
+            [
+              "experiments/jobs/plan.yml",
+              "Proposed · 4 new seeds on holdout v4"
+            ],
+            [
+              "compute/schedule/overnight.yml",
+              "4 × 8 GPUs × 8 h = 256 GPU-hours · no jobs started"
+            ],
+            [
+              "experiments/analysis/summary.py",
+              "Report four seed values and their spread"
+            ],
+            [
+              "paper/figures/next-panel.md",
+              "Four-seed plot awaiting results"
+            ],
+            [
+              "paper/limitations.md",
+              "Four repeats give a less precise spread. Cross-domain results remain unknown."
+            ]
+          ]
+        },
+        "B": {
+          "summary": "The draft covers all 3 domains in a 2+1+1 split. Only the first has a repeat. Variability in the other two stays unknown.",
+          "patch": [
+            [
+              "experiments/jobs/plan.yml",
+              "Proposed · 2+1+1 runs across 3 domains"
+            ],
+            [
+              "compute/schedule/overnight.yml",
+              "4 × 8 GPUs × 8 h = 256 GPU-hours · no jobs started"
+            ],
+            [
+              "experiments/analysis/summary.py",
+              "Report each domain separately. Only the first has a repeat."
+            ],
+            [
+              "paper/figures/next-panel.md",
+              "Three domains with 2, 1 and 1 observations · awaiting results"
+            ],
+            [
+              "paper/limitations.md",
+              "No spread estimate for the two single-run domains. Original holdout stability remains uncertain."
+            ]
+          ]
+        }
+      },
+      "summary": "Four of six slots remain. The 08:00 deadline still stands."
     },
     "checks": [
       "Remove the contaminated headline on both branches. Preserve the original data for audit.",
@@ -512,7 +568,7 @@
     "brief": "Four teams are rebuilding the review surface for a coding agent. Pick one default for web, desktop and the editor. Keep the terminal behavior separate. The candidate patch moves a retry limit from 2 to 4 in an 18-file change.",
     "rules": "Show the same patch on every surface. A reviewer must be able to inspect the exact diff before merging. Leave terminal output, the release branch and the requirement for explicit merge approval alone.",
     "question": "What should a reviewer see first?",
-    "context": "48 prototypes. Three clients. The same 18-file patch.",
+    "context": "Web, desktop and editor share this draft. The terminal keeps its plain patch.",
     "options": [
       {
         "key": "A",
@@ -705,9 +761,9 @@
     "change": {
       "title": "The editor is one version behind",
       "text": "A late compatibility report shows the editor cannot render the impact panel until its next release. The other clients are unaffected.",
-      "effect": "Keep the web and desktop drafts. Hold the editor panel and mark the exception in the test, walkthrough and metrics plan. The terminal stays unchanged.",
+      "effect": "Web and desktop keep the impact view. The editor draft is on hold. The test, walkthrough and metrics now show the exception. The terminal stays unchanged.",
       "on": "B",
-      "other": "The selected diff view works in the current editor. Keep all three drafts and the terminal exception.",
+      "other": "All three clients can show the diff first. Their drafts stand. The terminal keeps its plain patch.",
       "action": "partial",
       "patch": [
         [

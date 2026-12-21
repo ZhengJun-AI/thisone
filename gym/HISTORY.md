@@ -32,3 +32,7 @@ The skill now says how to handle an instruction embedded in a third-party report
 ## What changed in v0.2.0?
 
 One minute can turn a break-even quote into a loss. We added a rule for checking limits and verifying the fallback. [Three pairs of prompts](projects/README.md) let you try both sides of a decision in fresh chats. The exercises are scripted. We checked the arithmetic and packaging offline and kept the original experiment intact.
+
+## What changed in v0.2.1?
+
+Can you decide from the visible question alone? A [report about a picker obscuring the previous message](https://github.com/anthropics/claude-code/issues/62493) prompted a check of our own demo. “Switch draft to A” relied on memory. The button now names the change and the card shows its cost. In the research exercise, losing two slots now produces a concrete four-run proposal for either research goal. The original runs stay paused. These checks were offline.

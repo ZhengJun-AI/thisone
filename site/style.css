@@ -316,6 +316,7 @@ a.note { font-weight: 670; color: #18573b }
 .tasks li { display: flex; align-items: flex-start; gap: 9px; font-size: 15px; font-weight: 460; line-height: 1.38; letter-spacing: -.016em; padding: 8px 0; color: #324e41; overflow-wrap: anywhere }
 .tasks li .icon { color: #277345; background: #e0f1d7; border-radius: 50%; width: 19px; height: 19px; padding: 3px; stroke-width: 2.8; margin-top: 1px }
 .tasks strong { font-weight: 685; margin-right: 5px }
+.twist p + p { margin-top: 8px }
 .twist { padding: 16px 18px; margin: 19px 0; font-size: 15px; line-height: 1.5; background: #eff5e9; border-radius: 14px; color: #2a4e3c }
 .twist p { margin-top: 3px }
 .visual { grid-template-columns: repeat(2,minmax(0,1fr)) }

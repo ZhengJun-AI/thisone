@@ -46,7 +46,7 @@ The runner supplied the main instructions on every tool step in the skill condit
 
 ## How to inspect the record
 
-The [saved comparison](results/trials.json) contains only fictional work, event logs, reviews and aggregated usage. The [manifest](results/manifest.json) lists the original experiment files and the distributed files separately. The [archived v0.1.0 instructions](results/skill-v0.1.0.txt) match the original experiment hash. The references, helper scripts and test plan are unchanged. For v0.1.1 and v0.2.0, we checked the packages and replayed the saved results offline. The new paired prompts have no model scores.
+The [saved comparison](results/trials.json) contains only fictional work, event logs, reviews and aggregated usage. The [manifest](results/manifest.json) lists the original experiment files and the distributed files separately. The [archived v0.1.0 instructions](results/skill-v0.1.0.txt) match the original experiment hash. The references, helper scripts and test plan are unchanged. For v0.1.1, v0.2.0 and v0.2.1, we checked the packages and replayed the saved results offline. The new paired prompts have no model scores.
 
 For distribution, we formatted the Python code, added a check that the message review instructions stay fixed on future runs, and allowed spaces between review flags. One reviewer wrote `W L D F` instead of `WLDF`. The letters and reasons were preserved. We replayed all 269 confirmed calls against the private receipts offline and matched the requests, results and grades. The public [verification script](verify.py) can reconstruct the simulated files and totals without those receipts. It cannot authenticate an API call or independently reproduce a model's opinions.
 

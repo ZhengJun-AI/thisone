@@ -103,7 +103,8 @@ function followThrough(c) {
   const auto=s.key==="auto";
   const next=button("late",`${c.change.when||"30 minutes later"} ${icon("timer")}`,"button dark");
   const back=button("undo",`${icon("reset")}Change pick`,"under");
-  const review=details("changes",`Inspect ${current.changes.length} changes ${icon("pop")}`);
+  const inspect=s.late ? "Inspect drafts" : `Inspect ${current.changes.length} changes`;
+  const review=details("changes",`${inspect} ${icon("pop")}`);
   if(s.key==="wait")return `<h3>Work continues without a reply.</h3>
     <p class="context">Only the choice between the two plans stays open.</p>
     ${bullets(c.prepared)}
@@ -112,12 +113,19 @@ function followThrough(c) {
 
   if(s.late) {
     const affected=["*",effectiveKey()].includes(c.change.on);
+    const proposal=c.change.proposals?.[effectiveKey()];
+    const fallback=c.id==="review" && current.status==="hold";
+    const status=proposal?"Run paused · Smaller draft ready":
+      s.revised?"Draft updated to two passes per PR":
+      ({hold:"Draft on hold",partial:"One client paused",keep:"Your decision still stands",advance:"No new decision"})[current.status];
     return `<h3>${esc(c.change.title)}</h3>
-      <p class="context">${esc(c.change.text)}</p>
-      <div class="twist"><strong>${s.revised?"Switched the draft to A":esc(({hold:"Draft on hold",partial:"One client paused",keep:"Your decision still stands",advance:"No new decision"})[current.status])}</strong>
-      <p>${esc(affected?c.change.effect:c.change.other)}</p></div>
+      <p class="context">${esc(c.change.summary || c.change.text)}</p>
+      <div class="twist"><strong>${esc(status)}</strong>
+      <p>${esc(affected?c.change.effect:c.change.other)}</p>
+      ${proposal?`<p>${esc(proposal.summary)}</p>`:""}</div>
+      ${fallback?`<div class="row">${details("changes",`Inspect paused draft ${icon("pop")}`)}</div>`:""}
       <div class="row between bottom">
-      ${c.id==="review" && current.status==="hold" ? button("fallback","Switch draft to A","button dark"):review}
+      ${fallback ? button("fallback","Draft 2 passes per PR","button dark"):review}
       ${button("earlier",`${icon("reset")}Back to 10:30`,"under")}</div>`;
   }
 
@@ -172,9 +180,13 @@ function timeline(c) {
 
 function diff(c) {
   const current=changes(), before=c.states[state().key];
-  const title=current.status==="hold"?"Drafts on hold":"What changed?";
+  const proposal=state().late && c.change.proposals?.[effectiveKey()];
+  const paused=current.status==="hold" && !proposal;
+  const title=proposal?"Proposed four-run plan":paused?"Paused draft from 10:30":"What changed?";
   return `<div class="kicker">Simulated draft changes</div><h2 id="sheet-title">${title}</h2>
     <p>${esc(c.guard)}</p>
+    ${paused?`<p class="twist">These records use the original 800 high-risk PRs. With 1,000, the same route needs 5,400 calls. The draft stays paused.</p>`:""}
+    ${proposal?`<p class="twist">${esc(proposal.summary)}</p>`:""}
     <div class="diff">${current.changes.map(([file,label,old,value])=>{
       const prior=before.changes.find(r=>r[0]===file)?.[3];
       const revised=state().late && prior!==value;

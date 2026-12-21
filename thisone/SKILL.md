@@ -42,6 +42,7 @@ Read [Choosing what to show](references/choices.md). Put the usable examples in 
 
 - **Explore.** Pick a pair that helps distinguish two plausible intentions. Ten similar drafts often test the same guess.
 - **Converge.** Use the same real content in both versions. Change the one thing the user needs to judge. Show the two lines, images, interactions, or outcomes side by side. Explain why you lean one way and what it costs.
+- **Check the choice in isolation.** A picker can hide the previous message. Put the scope, cost and tradeoff where the user chooses. Name the action in the button, for example “Draft two passes per PR.” When facts change, show a feasible revised draft and make clear what stays on hold.
 - **Review.** Look for the edge case most likely to change the decision. Test explicit requirements yourself. For a large batch, show a borderline example, the scope of the decision, and any exceptions.
 
 For example, a listener is deciding where a podcast should resume. A simulated comparison could read like this.

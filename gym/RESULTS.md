@@ -1,6 +1,6 @@
 # Does ThisOne make a handoff easier?
 
-**It helped most when someone had to choose.** In 40 simulated jobs with ThisOne v0.1.0, GPT-6.3 Astra passed every check on **26** jobs alone and **38** with ThisOne. Both versions avoided unnecessary questions. We have yet to measure how much attention people actually save. We checked v0.1.1 and v0.2.0 offline only.
+**It helped most when someone had to choose.** In 40 simulated jobs with ThisOne v0.1.0, GPT-6.3 Astra passed every check on **26** jobs alone and **38** with ThisOne. Both versions avoided unnecessary questions. We have yet to measure how much attention people actually save. We checked later versions offline only.
 
 [Read the test rules](protocol.md) · [Check the numbers](README.md) · [Get the offline comparison](compare.html?raw=1)
 

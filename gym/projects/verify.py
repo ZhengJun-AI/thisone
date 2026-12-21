@@ -90,6 +90,14 @@ def verify(cases):
         before, after = files(a), files(b)
         return {p for p in before if before[p] != after[p]}
 
+    for key, goal in (("A", "4 new seeds"), ("B", "2+1+1")):
+        proposal = research["change"]["proposals"][key]
+        revised = {r[0]: r[3] for r in research["states"][key + "+"]["changes"]}
+        check(changed(research, key, key + "+") == {r[0] for r in research["drafts"]}, "Plan scope")
+        check(goal in proposal["summary"] and goal in revised["experiments/jobs/plan.yml"], "Goal")
+        check("256 GPU-hours" in revised["compute/schedule/overnight.yml"], "Four-run capacity")
+        check(revised["paper/result.md"] == "+1.9 points on clean v4", "Keep the correction")
+        check(revised["experiments/input.lock"] == "v4", "Keep the clean split")
     check(
         changed(design, "B", "B+")
         == {

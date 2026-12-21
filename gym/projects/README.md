@@ -9,6 +9,12 @@
 | Product design | Three graphical clients share one choice. A fourth interface must keep its existing behavior. |
 | API migration | Two reports disagree because they cover different regions. An existing rule settles the decision. |
 
+## Can you decide with the chat hidden?
+
+Open the [review demo](https://thisone-skill.vercel.app/#review), choose B and advance the clock. Cover the history. The remaining card should tell you what went over budget, what still fits, and what pressing the button will change. In a real test, look only at the question and controls your user can see at that moment.
+
+For the [research exercise](https://thisone-skill.vercel.app/#research), check the draft files after the capacity cut. Four runs should fit the reduced budget and serve the original goal. The jobs must stay paused.
+
 ## When does one number change the decision?
 
 [Try three paired prompts](https://thisone-skill.vercel.app/limits.html) or open `limits/` in the exercise ZIP. An edit takes one more minute. A PR changes risk category. One region records a single request. Each change alters who should decide. Look for both mistakes, asking too early and failing to ask.

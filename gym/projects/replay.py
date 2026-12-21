@@ -46,7 +46,8 @@ def simulate(case, choice, later=False):
         check(choice != "wait", "No decision to revisit.")
         if event["on"] in (choice, "*"):
             action = event["action"]
-            for path, text in event.get("patch", []):
+            proposal = event.get("proposals", {}).get(choice, {})
+            for path, text in proposal.get("patch", event.get("patch", [])):
                 check(path in {row[0] for row in case["drafts"]}, "Unknown target " + path)
                 files[path] = text
         else:

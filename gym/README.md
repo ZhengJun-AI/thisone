@@ -1,6 +1,6 @@
 # Gym Test archive · ThisOne v0.1.0
 
-For larger projects, start with the [four multi-agent scenarios](projects/README.md). These 40 comparisons used the [v0.1.0 instructions](results/skill-v0.1.0.txt). We checked v0.1.1 and v0.2.0 offline only.
+For larger projects, start with the [four multi-agent scenarios](projects/README.md). These 40 comparisons used the [v0.1.0 instructions](results/skill-v0.1.0.txt). We checked later versions offline only.
 
 You give an assistant a job and go to the gym. When you return, how much of the job is still yours?
 
