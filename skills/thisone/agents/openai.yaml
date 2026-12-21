@@ -1,0 +1,4 @@
+interface:
+  display_name: "ThisOne"
+  short_description: "Keep work moving and show only choices that matter"
+  default_prompt: "Use $thisone to finish what you can. When my judgment matters, show me the actual difference between the choices."
